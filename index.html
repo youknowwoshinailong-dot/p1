@@ -163,6 +163,29 @@ kbd+kbd{margin-left:-.37em}
 #menu[data-pad=ps] #launch b,#menu[data-pad=ps] #extra b,#menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-family:Arial,sans-serif;font-weight:600}
 #menu[data-pad=ps] #launch b{font-size:1.08em}
 #menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-size:1.05em}
+#connectKeys{display:none}
+.first i{font-style:normal}
+#menu:is([data-pad=ps],[data-pad=standard]) .first i,.first i+i{display:none}
+#menu:is([data-pad=ps],[data-pad=standard]) .first i+i{display:inline}
+[data-controller=pad] #menu:not([data-pad=ps],[data-pad=standard]) #kbKeys{display:none}
+[data-controller=pad] #menu:not([data-pad=ps],[data-pad=standard]) #connectKeys{display:flex;flex-wrap:wrap}
+#connectKeys .stick{background:white;color:#172018;border-radius:50%;box-shadow:none;font-weight:700}
+[data-view=menu] .kartLabel{margin-bottom:1.52em}
+#direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em;margin-bottom:.65em}
+#direction button{display:flex;justify-content:center;min-width:0;min-height:38px;height:2.85em;padding:0 .32em;gap:.62em;font-size:max(.84em,12px);color:#e9edefd9;background:#0b151989;border:1px solid #ffffff4a;border-radius:.17em;transition:background .14s,color .14s}
+#direction b{font:600 1em/1.1 Grid,sans-serif;color:inherit;letter-spacing:.02em;opacity:.8}
+#direction button:hover{transform:none;background:#243035db;color:white}
+#direction [aria-pressed=true],#direction [aria-pressed=true]:hover{color:var(--green);border-color:var(--green);background:#263616cc}
+[data-view=pause] #direction{display:none}
+@media(max-height:590px) and (min-aspect-ratio:107/100){
+ #direction button{min-height:32px;height:2.5em;font-size:11px!important}
+ [data-view=menu] .kartLabel{margin-bottom:1em}
+}
+@media(max-height:420px) and (max-width:750px){
+ #direction button{gap:5px;font-size:11px!important}
+ #direction b{font-size:.94em}
+}
+@media(max-width:400px){#connectKeys{font-size:11px;gap:.78em}}
 @media (max-width:360px) {#padKeys output{font-size:1em}#padKeys .stick{margin-right:.25em}#padKeys{column-gap:3px}}
 
 .preStatus{width:min(92vw,365px);letter-spacing:0} .preStatus span{font-size:14px} #launch b{margin-left:auto} #launch svg{display:none} </style>
@@ -209,15 +232,22 @@ kbd+kbd{margin-left:-.37em}
   <h2>已暂停</h2>
   <div class="kartLabel"><b class="plate">41</b><span>KR2</span><i></i>ROTAX 125 SENIOR MAX</div>
   <div class="choice">
+   <div id="direction" role="group" aria-label="行驶方向">
+    <button id="forward" type="button" aria-label="正跑" aria-pressed="true" title="正跑 · 键盘或十字键左"><span>正跑</span><b>T01 → 18</b></button>
+    <button id="reverse" type="button" aria-label="反跑" aria-pressed="false" title="反跑 · 键盘或十字键右"><span>反跑</span><b>T18 → 01</b></button>
+   </div>
    <button id="launch"><span>开始驾驶</span><b>ENTER</b><svg class="icon"><use href="#go"/></svg></button>
    <div id="extra">
     <button id="new">回到发车格<b>SHIFT + R</b></button>
     <button id="home">返回主画面<b>HOME</b></button>
    </div>
   </div>
-  <div class="first"><span>飞驰圈</span>越过起终点线开始计时</div>
+  <div class="first"><span>飞驰圈</span><i>越过起终点线开始计时</i><i>十字键左右切换方向</i></div>
  </section>
  <footer>
+  <div class="keys" id="connectKeys">
+   <div><kbd class="stick">L</kbd>左右转向</div><div><kbd class="stick">R</kbd>上推给油</div><div><kbd class="stick">R</kbd>下拉刹车</div>
+  </div>
   <div class="keys" id="kbKeys"><div><kbd>W</kbd>油门</div><div><kbd>鼠标左键</kbd>重刹</div><div><kbd>A</kbd><kbd>D</kbd>转向</div><div><kbd>R</kbd>复位</div><div><kbd>C</kbd><span id="viewName">头盔视角</span></div><div><kbd>Esc</kbd>暂停</div></div>
   <div class="keys" id="padKeys" hidden>
    <div><kbd class="stick">L</kbd><span>↔ 转向</span><output id="padSteer">0%</output></div>
@@ -239,7 +269,7 @@ kbd+kbd{margin-left:-.37em}
 <div id="message"></div>
 <script>
 (() => {
-  const file = 'assets/2aef72951ccea8b2f106.js';
+  const file = 'assets/d071572e2771f8e7b5fc.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(secondTry) {
