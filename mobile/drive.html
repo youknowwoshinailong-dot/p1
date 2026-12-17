@@ -347,6 +347,14 @@ body.easy[data-view=race] #coachInfo.slow{color:#ffc084}
 #levels p{font-size:14px;line-height:1.45;margin:12px 0;color:#dbe7e9;min-height:2.9em}
 #levels #useLevel{background:var(--green);color:#101713;width:48%}
 @media(max-height:280px){#levels p{margin:4px 0}}
+#levels label{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;align-items:center;gap:10px;height:clamp(40px,12vh,54px);font-size:15px;font-weight:600}
+#levels label output{text-align:right;font:italic 800 23px Grid;color:var(--green)}
+#levels small{color:#bdc8d0;font-size:13px}
+#levels p{min-height:1.5em;margin:9px 0}
+#levels .picks{margin-top:5px}
+#menu .right #assist{padding:0 8px}
+@media(max-width:710px){#menu .right #assist span{display:none}#menu .right #assist b{font-size:13px}}
+@media(max-height:275px){#levels{padding:6px 14px}#levels p{margin:3px 0}}
 </style>
 </head>
 <body data-view="load">
@@ -430,11 +438,12 @@ body.easy[data-view=race] #coachInfo.slow{color:#ffc084}
  <div><strong id="chosen"></strong><button id="tune">手感设置</button><button id="defaults">恢复默认</button><button id="discard">取消</button><button id="apply">保存</button></div>
  <div><label>长度<input type="range" id="lengthAxis" min="0" max="100"><output id="lenVal"></output></label><label>宽度<input type="range" id="widthAxis" min="0" max="100"><output id="widVal"></output></label></div>
  </section>
- <section id="tuning"><div><button id="modeFloat">浮动转向</button><button id="modeTilt">重力转向</button></div><div id="sliders"></div><small id="hint"></small></section><dialog id="levels" aria-label="驾驶辅助"><div><strong>驾驶辅助</strong><output id="power"></output></div>
-<input id="strength" type="range" min="0" max="100" step="1" aria-label="辅助强度">
+ <section id="tuning"><div><button id="modeFloat">浮动转向</button><button id="modeTilt">重力转向</button></div><div id="sliders"></div><small id="hint"></small></section><dialog id="levels" aria-label="驾驶辅助"><div><strong>驾驶辅助</strong><small>0% 手动 · 100% 全辅助</small></div>
+<label>转向辅助<input id="turnLevel" type="range" min="0" max="100" aria-label="转向辅助"><output id="turnValue"></output></label>
+<label>油刹辅助<input id="pedalLevel" type="range" min="0" max="100" aria-label="油刹辅助"><output id="pedalValue"></output></label>
 <div class="picks"><button data-n="0">手动</button><button data-n="35">轻度</button><button data-n="70">标准</button><button data-n="100">轻松</button></div>
 <p id="effect"></p><div><button id="cancelLevel">取消</button><button id="useLevel">应用</button></div></dialog>
 <div id="message"></div>
   <div id="rotate"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg>请横屏驾驶</div>
-<script src="game.js?v=straight2"></script>
+<script src="game.js?v=dual3"></script>
 </body></html>
