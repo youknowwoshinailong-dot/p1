@@ -35,6 +35,7 @@ button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px) 
 .progress i{display:block;background:var(--green);height:100%;transform-origin:0 50%;transform:scaleX(.03);transition:transform .27s}
 .preStatus{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:18px;color:#e8eded;font:500 13px/1.55 "Microsoft Yahei",sans-serif;letter-spacing:.8px}
 .preStatus b{font:600 19px Grid;color:var(--green)}
+#baseTrack{margin-top:.8em;border:1px solid #cdd8db;color:white;padding:9px 24px;font-weight:700}
 #retry{margin-top:1.8em;background:var(--green);color:var(--ink);padding:10px 28px;font-weight:800}
 #menu{display:none;background:linear-gradient(90deg,rgba(5,10,13,.9) 0%,rgba(5,10,13,.73) 20%,rgba(5,10,13,.43) 33%,rgba(5,10,13,.04) 57%,transparent 75%),linear-gradient(to top,rgba(4,8,11,.88),rgba(4,8,11,.045) 21%,transparent 38%,transparent 71%,rgba(4,8,12,.47))}
 [data-view=menu] #menu,[data-view=pause] #menu{display:flex;flex-direction:column;justify-content:space-between;padding:var(--d) var(--edge)}
@@ -747,6 +748,36 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
  #driverEditor #deRows{padding-inline:var(--side)}
 }
 @media(prefers-reduced-motion:reduce){#driverEditor *,#driverEditor *:before,#driverEditor *:after{transition:none!important}}
+/* Helmet finishes and the shield share the existing workshop layout. */
+#driverEditor .deFinishes{display:grid;grid-template-columns:1fr 1fr}
+#driverEditor .deFinishes button{gap:9px;min-height:44px;padding:0 5px}
+#driverEditor .deFinishes i,#driverEditor .deLensPick i{display:block;border-radius:50%;height:23px;width:23px;box-shadow:inset 0 0 0 1px #fff3,inset 0 -4px 6px #040b144d;background:radial-gradient(circle at 34% 22%,#ccd5dc,#707d8c 54%,#354051)}
+#driverEditor .deFinishes [data-mirror=true] i{background:linear-gradient(156deg,#263644 4%,#90aec1 30%,#fff 43%,#788ca1 49%,#101a21 51%,#5e7383 67%,#e4f5fd 85%,#464f56)}
+#driverEditor .deMetal button,#driverEditor .deLensPick i{background:linear-gradient(157deg,#0005,#fff2 30%,#fffa 41%,#fff1 48%,#0007 52%,transparent 71%,#0004),var(--color)}
+#driverEditor .deLenses{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#driverEditor .deLenses button{padding-top:7px}
+#driverEditor .deLenses button i{height:27px;width:83%;border-radius:61% 61% 32% 32%/65% 65% 30% 30%;box-shadow:inset 0 0 0 1px #fff4,inset 0 -7px 8px #0003,inset 0 3px 2px #fff2}
+#driverEditor .deLensPick{display:flex;align-items:center;gap:12px;position:relative;cursor:pointer;color:#dce8ed;padding:8px 12px;background:#1c2a31;border:1px solid #33444c;min-height:42px}
+#driverEditor .deLensPick i{margin-left:auto}
+#driverEditor .deLensPick output{font:600 16px/1.2 Grid,monospace;letter-spacing:.04em}
+#driverEditor .deLensPick input{opacity:0;inset:0;position:absolute;width:100%;height:100%;cursor:pointer}
+#driverEditor .deLensPick.custom,#driverEditor .deLensPick:focus-within{border-color:var(--dc);color:var(--dc)}
+
+@media(min-height:616px) and (min-width:1001px){
+ #driverEditor .dePanel:has(.deLenses) .deGroup{padding-block:clamp(13px,2.1vh,26px);gap:clamp(10px,1.6vh,20px)}
+ #driverEditor .dePanel:has(.deLenses) #deRows{padding-bottom:12px}
+}
+#driverEditor #deLensClear{margin-left:auto;width:auto;gap:10px;min-height:37px;font-size:14px;font-weight:550}
+#driverEditor #deLensClear[aria-pressed=true]{color:var(--dc)}
+#driverEditor .deLenses+label+p{margin:0;font-size:13px}
+@media(max-height:440px),(max-width:690px){
+ #driverEditor .deGroup:has(.deLenses){padding-top:5px;gap:9px}
+ #driverEditor .deLenses{gap:5px}
+ #driverEditor .deLenses button{padding-block:5px}
+ #driverEditor .deLenses button i{height:22px}
+ #driverEditor .deLensPick{min-height:36px;padding-block:6px}
+ #driverEditor #deLensClear{gap:7px;font-size:13px}
+}
 
 /* A single row of secondary destinations. Keep room management reachable on pause. */
 #activityNav{display:flex;align-self:flex-start;gap:clamp(5px,.52vw,16px);margin-top:clamp(12px,2vh,32px);z-index:1;font-size:clamp(13px,1vw,22px)}
@@ -891,7 +922,7 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 <div id="pre" class="cover">
  <div class="preLogo"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg></div>
  <div class="progress"><i id="bar"></i></div><div class="preStatus"><span id="loadText">正在准备赛道</span><b id="percent">0%</b></div>
- <button id="retry" hidden>重新加载</button>
+ <button id="retry" hidden>重新加载</button> <button id="baseTrack" hidden>返回 P1</button>
 </div>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
  <defs>
@@ -1095,12 +1126,12 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 
 <script>
 (() => {
-  const file = 'assets/eb8218c3a865b2bc54dc.js';
+  const file = 'assets/297924c9d4a82e0d9c19.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-64IYw6hlsrxU3EPf361MW4Jz2LurmpPuv3YYb7j6FiY=';
+    script.integrity = 'sha256-KXkkydSoLg2cGSwJJ0nwyW1biE02fQquBUiZfATAmoY=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
