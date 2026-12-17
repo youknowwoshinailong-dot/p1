@@ -1,4 +1,4 @@
-const version="d5ab5256d80a37c88161",manifest=[["index.html","sha256-AKLnr2IBgmJfXToFOTR9fE/pmd18fzfMRr/HbRZEKYc="],["assets/a76c72e2335949b39bb3.js","sha256-p2xy4jNZSbObs9qnKKM7pdL3d66SBqwSP7WvvNTVzGY="],["assets/215a93c696f442034a46.woff2","sha256-IVqTxpb0QgNKRvuzgpWPdT/aYOMEkGg67qayNfy7K2Y="],["assets/59b48100622b2dea5b10.woff2","sha256-WbSBAGIrLepbELv56Y0C7s8g6orgAIIYd/LUcOwW7lU="]];
+const version="b2d3ba3077b1f199797b",manifest=[["index.html","sha256-ruaqBThrcVfywmAebeK+qOK6yarai6L0R1Ru9Kj3RLk="],["assets/b3920b14a02fd4421dee.js","sha256-s5ILFKAv1EId7gjrTVOFy+RiH9sIJfRBVAbyzNlqUHw="],["assets/215a93c696f442034a46.woff2","sha256-IVqTxpb0QgNKRvuzgpWPdT/aYOMEkGg67qayNfy7K2Y="],["assets/59b48100622b2dea5b10.woff2","sha256-WbSBAGIrLepbELv56Y0C7s8g6orgAIIYd/LUcOwW7lU="]];
 // Only the P1 launch page and its program/fonts. The data loader handles
 // the circuit, car and textures separately, including Range retries.
 const root=self.registration.scope;
@@ -8,7 +8,7 @@ const entries=new Map(manifest.map(([path,integrity])=>[route(path),integrity]))
 const pages=new Set(['./','index.html','pad','pad.html'].map(route));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key);
- await cache.addAll([...entries].map(([url,integrity])=>new Request(url,{integrity,cache:'reload'})));
+ await cache.addAll([...entries].map(([url,integrity])=>new Request(url,{integrity,cache:url===route('index.html')?'reload':'default'})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

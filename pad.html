@@ -498,15 +498,12 @@ kbd+kbd{margin-left:-.37em}
 
 <script>
 (() => {
-  const file = 'assets/a76c72e2335949b39bb3.js';
+  const file = 'assets/b3920b14a02fd4421dee.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
-  if (window.isSecureContext && navigator.serviceWorker) {
-    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).catch(()=>{});
-  }
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-p2xy4jNZSbObs9qnKKM7pdL3d66SBqwSP7WvvNTVzGY=';
+    script.integrity = 'sha256-s5ILFKAv1EId7gjrTVOFy+RiH9sIJfRBVAbyzNlqUHw=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
