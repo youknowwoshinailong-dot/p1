@@ -197,5 +197,28 @@ kbd+kbd{margin-left:-.37em}
  <div id="state"></div>
 </div>
 <div id="message"></div>
-<script src="assets/4802bfe126f98e390a40.js" onerror="document.getElementById('loadText').textContent='加载失败，请刷新重试';document.getElementById('retry').hidden=false;document.getElementById('retry').onclick=()=>location.reload()"></script>
+<script>
+(() => {
+  const file = 'assets/4802bfe126f98e390a40.js';
+  const status = document.getElementById('loadText');
+  const retry = document.getElementById('retry');
+  function start(secondTry) {
+    const script = document.createElement('script');
+    script.src = secondTry ? file + '?retry=1' : file;
+    script.onerror = () => {
+      script.remove();
+      if (!secondTry) {
+        status.textContent = '连接中断，正在重试';
+        setTimeout(() => start(true), 800);
+        return;
+      }
+      status.textContent = '暂时无法连接，请重新加载';
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+    };
+    document.body.appendChild(script);
+  }
+  start(false);
+})();
+</script>
 </body></html>
