@@ -1184,12 +1184,12 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
 
 <script>
 (() => {
-  const file = 'assets/6039907fc1e589a38afa.js';
+  const file = 'assets/ff886aac1e5040abfadf.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-YDmQf8HliaOK+rG2b+iZ34LW0OzyveJHdWS5EOmIOIg=';
+    script.integrity = 'sha256-/4hqrB5QQKv63wlYe8zjNtPEST6FPsmPCkKBUuHQbVg=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
