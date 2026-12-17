@@ -779,6 +779,23 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
  #driverEditor #deLensClear{gap:7px;font-size:13px}
 }
 
+#driverEditor .deFile{display:flex;align-items:center;gap:12px;background:#1c292f;border:1px solid #35454c;border-radius:4px;padding:13px;min-width:0}
+#driverEditor .deFile>div{min-width:0;flex:1;display:grid;gap:3px}
+#driverEditor .deFile strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eef3f5;font-size:15px}
+#driverEditor .deFile small{color:var(--dm);font-size:12px}
+#driverEditor .deFile input[hidden]{display:none}
+#driverEditor #deImportModel{flex:none;padding:0 14px;font-weight:650;min-height:38px;color:#13210b;background:var(--dc);font-size:14px}
+#driverEditor .deSeatMode button{flex:auto;padding:0 6px}
+#driverEditor #deRemoveModel{color:#c8d3d8;background:transparent}
+#driverEditor .deGroup .deModelNote{color:#f4ca80}
+#driverEditor #deRows:has(.deFile) .deGroup{min-width:0;grid-template-columns:minmax(0,1fr);padding-block:17px;gap:14px}
+#driverEditor #deRows:has(.deFile) output{font-size:18px;letter-spacing:.018em}
+@media(max-width:380px),(max-height:440px){
+ #driverEditor .deFile{padding:9px;gap:8px}
+ #driverEditor #deImportModel{font-size:13px;min-height:35px;padding-inline:10px}
+ #driverEditor #deRows:has(.deFile) .deGroup{padding-block:12px;gap:11px}
+}
+
 /* A single row of secondary destinations. Keep room management reachable on pause. */
 #activityNav{display:flex;align-self:flex-start;gap:clamp(5px,.52vw,16px);margin-top:clamp(12px,2vh,32px);z-index:1;font-size:clamp(13px,1vw,22px)}
 #menu #activityNav button,#menu #activityNav #tracksBtn{display:inline-flex;justify-content:center;align-items:center;gap:.48em;color:#f7fafb;border:1px solid #ffffff4a;border-radius:4px;background:#0b161bba;white-space:nowrap;font-size:inherit;font-weight:600;letter-spacing:.035em;min-height:clamp(37px,4.8vh,68px);padding:0 .97em;min-width:0}
@@ -1126,12 +1143,12 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 
 <script>
 (() => {
-  const file = 'assets/297924c9d4a82e0d9c19.js';
+  const file = 'assets/72166d0f12a061919c49.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-KXkkydSoLg2cGSwJJ0nwyW1biE02fQquBUiZfATAmoY=';
+    script.integrity = 'sha256-chZtDxKgYZGcSQfMzClHjtmhH6gTgW/QlXA5sCw6NbI=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
