@@ -447,10 +447,10 @@ body.easy[data-view=race] #coachInfo.slow{color:#ffc084}
   <div id="rotate"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg>请横屏驾驶</div>
 <script>
 const bootRetry=document.getElementById('retry');
-bootRetry.onclick=()=>location.reload();
+bootRetry.onclick=()=>{if(location.protocol==="about:")parent.location.reload();else location.reload()};
 function slowStart(){if(document.getElementById('percent').textContent==='0%'){
  document.getElementById('loadText').textContent='游戏脚本加载较慢，可重试';bootRetry.hidden=false}}
 setTimeout(slowStart,14000);
 </script>
-<script src="game.js?v=ios4"></script>
+<script src="game.js?v=ios5"></script>
 </body></html>
