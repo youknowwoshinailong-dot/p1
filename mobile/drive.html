@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1111">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>顺德 P1 · 手机卡丁车</title>
+<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。触屏操控，单圈计时。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230f1615'/%3E%3Cpath fill='%23d8ff3d' d='M8 9h19l-2 11-3 3H11l-1 8H4L7 17h12l1-3H7zm21 0h6l-4 22h-6z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Grid;src:url("assets/fonts/barlow-condensed-latin-600-normal.woff2") format('woff2');font-style:normal;font-display:swap;font-weight:600}
+@font-face{font-family:Grid;src:url("assets/fonts/barlow-condensed-latin-800-italic.woff2") format('woff2');font-style:italic;font-display:swap;font-weight:800}
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090e10;color:#fff;font:500 16px/1.4 "Microsoft YaHei UI","Microsoft Yahei","PingFang SC",sans-serif;user-select:none}
+:root{--green:#d0ff40;--edge:clamp(26px,5.84vw,170px);--d:clamp(25px,5.1vh,90px);--ink:#080f0f;--pad:clamp(11px,1.8vw,55px);--hint:rgba(255,255,255,.75);--key:13px}
+#road,.cover,#grade{position:absolute;inset:0;width:100%;height:100%;display:block}
+#road{background:#090e10;outline:0}
+#grade{pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,6,9,.23) 105%)}
+button{color:inherit;cursor:pointer;background:transparent;border:0;font:inherit;transition:color .18s,background .18s,transform .2s}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px) scale(.986)}
+[hidden]{display:none!important}
+.brand{color:#fff;fill:currentColor;display:block}
+.acid{fill:var(--green)}
+#pre{display:none;background:radial-gradient(ellipse at 50% 40%,#1a2326,#080d10 78%);align-items:center;justify-content:center;flex-direction:column;z-index:5}
+[data-view=load] #pre{display:flex}
+.preLogo{width:min(185px,32vw);margin-bottom:46px}
+.preLogo svg{width:100%}
+.progress,.preStatus{width:min(80vw,325px)}
+.progress{height:3px;background:#4b5559}
+.progress i{display:block;background:var(--green);height:100%;transform-origin:0 50%;transform:scaleX(.03);transition:transform .27s}
+.preStatus{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:18px;color:#e8eded;font:500 13px/1.55 "Microsoft Yahei",sans-serif;letter-spacing:.8px}
+.preStatus b{font:600 19px Grid;color:var(--green)}
+#retry{margin-top:1.8em;background:var(--green);color:var(--ink);padding:10px 28px;font-weight:800}
+#menu{display:none;background:linear-gradient(90deg,rgba(5,10,13,.9) 0%,rgba(5,10,13,.73) 20%,rgba(5,10,13,.43) 33%,rgba(5,10,13,.04) 57%,transparent 75%),linear-gradient(to top,rgba(4,8,11,.88),rgba(4,8,11,.045) 21%,transparent 38%,transparent 71%,rgba(4,8,12,.47))}
+[data-view=menu] #menu,[data-view=pause] #menu{display:flex;flex-direction:column;justify-content:space-between;padding:var(--d) var(--edge)}
+header,footer,.tag,.right,.right button,.keys,.keys div,.profile,.kartLabel,.choice button,.first,.preStatus{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+.icon{width:1.44em;height:1.44em;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;fill:none;stroke-linecap:round}
+.tag{font-size:clamp(13px,1.02vw,24px);font-weight:600;letter-spacing:.13em;gap:.64em}
+.tag .icon{width:1.32em;height:1.32em;color:var(--green)}
+.stripes{display:inline-block;width:1.78em;height:1.2em;margin-right:.45em;transform:skewX(-18deg);background:linear-gradient(90deg,var(--green) 0 23%,transparent 23% 38%,var(--green) 38% 62%,transparent 62% 77%,var(--green) 77% 100%)}
+.line{height:1em;width:1px;background:#fff6;margin:0 .4em}
+.right{gap:6px}
+.right button{font-size:clamp(15px,1.07vw,23px);padding:0 .85em;gap:.54em;height:2.96em;min-height:44px;border-radius:4px}
+.right button:last-child{margin-right:-.7em}
+.right button:hover{background:rgba(8,16,18,.42);color:var(--green)}
+.right b{color:var(--hint);font:600 1em Grid}
+#xmark,[data-mute=true] #waves{display:none}
+[data-mute=true] #xmark{display:block}
+.intro{margin:auto 0;display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(11px,min(1.22vw,2.21vh),36px);position:relative;bottom:.22em}
+h1,h2{margin:0;color:#fff;font-size:1em}
+h1 .brand{width:13.4em;margin-left:-.31em}
+h1 span,h2{display:block;font-weight:950;letter-spacing:.048em;margin-top:.205em;font-size:3.24em;line-height:1.24;transform:skewX(-8deg);-webkit-text-stroke:.029em #fff;text-shadow:0 3px 22px #0002}
+h2{display:none;font-size:4.1em}
+.kartLabel{margin:1.18em 0 2.45em;font:600 1.17em/1 Grid;letter-spacing:.046em;gap:.56em}
+.kartLabel i{width:1px;background:#ffffff60;height:.91em;transform:skew(-16deg);margin:0 .02em}
+.plate{display:flex;align-items:center;justify-content:center;background:#ffcc39;border-radius:.14em;color:#101210;font:italic 800 .97em/.85 Grid;width:1.73em;height:1.18em;letter-spacing:0;transform:skew(-6deg)}
+.choice{width:17.04em;min-width:231px}
+.choice button{width:100%;justify-content:space-between;font-weight:750;gap:.7em;height:3.42em;min-height:44px;padding:0 1.34em;position:relative;border-radius:.12em}
+.choice b{font:600 .87em/1 Grid;letter-spacing:.075em;color:#e3e7e9ba}
+#launch{background:var(--green);color:#0a110e;font-size:1.075em}
+#launch span{margin-right:auto;font-weight:800;letter-spacing:.09em}
+#launch b{color:#202809b0}
+#launch .icon{width:1.31em;height:1.31em;stroke-width:2.4;transition:transform .18s}
+#launch:hover{background:#e1ff84}
+#launch:hover svg{transform:translateX(.28em)}
+.first{font-size:max(.754em,12px);font-weight:500;gap:.85em;color:var(--hint);letter-spacing:.03em;margin-top:1.12em}
+.first span{color:#fff;font-weight:650;border-right:1px solid #ffffff54;padding-right:.8em;line-height:1}
+#extra{display:none;margin-top:.68em}
+#extra button{border-bottom:1px solid #fff3}
+#extra button:hover{background:#111a1e99;color:var(--green)}
+[data-view=pause] #extra,[data-view=pause] h2{display:block}
+[data-view=pause] h1,[data-view=pause] .first{display:none}
+[data-view=pause] #menu{background:linear-gradient(90deg,#070e12e8 0%,#080e12b3 37%,#080e1259 78%)}
+[data-view=menu] .intro{animation:enter .4s cubic-bezier(.17,.76,.19,1) both}
+@keyframes enter{from{opacity:0;transform:translateX(-2em)}to{opacity:1;transform:none}}
+.keys{gap:clamp(13px,1.85vw,44px);font-size:clamp(12px,1vw,24px);color:#ffffffde;font-weight:600}
+.keys div{white-space:nowrap}
+kbd{display:inline-flex;align-items:center;justify-content:center;font:600 1.12em/1 Grid;color:white;border:1px solid #ffffff70;box-shadow:0 2px 0 rgba(255,255,255,.23);border-radius:.26em;min-width:1.68em;height:1.64em;padding:0 .34em;margin-right:.57em}
+kbd+kbd{margin-left:-.37em}
+.profile{font-weight:550;gap:1.39em;font-size:clamp(13px,1vw,23px)}
+#route{width:8.15em}
+.profile div{display:grid;min-width:6.1em;gap:.12em}
+.profile b{font:600 1.33em/1 Grid;margin-right:.1em}
+#dash{display:none;pointer-events:none;--u:clamp(.73px,min(.075vw,.133vh),2.45px)}
+[data-view=race] #dash{display:block}
+[data-view=race]{cursor:none}
+#dash canvas{position:absolute;filter:drop-shadow(0 1px 2px #0003)}
+#timing{left:var(--pad);top:var(--pad);width:calc(262*var(--u))}
+#map{right:var(--pad);top:var(--pad);width:calc(244*var(--u))}
+#telemetry{left:var(--pad);bottom:var(--pad);width:calc(220*var(--u))}
+#speed{right:var(--pad);bottom:var(--pad);width:calc(251*var(--u))}
+#toast,#message,#state{display:none;position:absolute;left:50%;transform:translateX(-50%);align-items:center;text-align:center;white-space:nowrap}
+#toast,#state{top:calc(var(--pad) + 6px);font-size:calc(16*var(--u));padding:.56em 1.1em;gap:.8em;background:#081015dc;font-weight:700;border-left:.23em solid var(--green);border-radius:2px}
+#toast b{font:600 1.37em/1 Grid;color:var(--green)}
+#toast.warn{border-color:#ffc55c;color:#ffdf8d}
+#state{top:calc(var(--pad) + 66*var(--u));background:#10161dec;color:#ffcc69;border-color:#ffb85b;letter-spacing:.04em;font-size:calc(14*var(--u))}
+#message{top:45%;background:#080f11cf;font-size:clamp(12px,1.03vw,24px);color:#fff;padding:.51em 1.23em;border-radius:3px}
+#message.on,#toast.on,#state.on{display:flex}
+
+@media(max-aspect-ratio:6/5){
+ :root{--edge:5vw;--d:3.6vh}
+ .intro{font-size:max(10px,min(1.56vw,1.8vh))}
+ #route{width:7em}.keys{gap:1em;flex-wrap:wrap;max-width:72%}
+ .profile{gap:.75em}.keys div{min-height:23px}
+}
+@media(max-aspect-ratio:107/100){
+ #menu{background:linear-gradient(to top,#060e11ed,#060e113d 34%,transparent 67%,#070e11ba)}
+ .intro{margin:auto 0 3vh;font-size:max(10px,min(2.05vw,1.46vh))}
+ .intro h1{display:flex;align-items:center;gap:1.3em}
+ h1 .brand{width:8.2em}h1 span{margin:0;font-size:2.53em}
+ .kartLabel{margin:1.3em 0 2em;font-size:1.39em}
+ .choice{font-size:1.17em;min-width:232px}.choice button{font-size:1.16em}
+ .profile{display:none}.keys{max-width:100%;gap:12px;row-gap:1.15em}
+ #dash{--u:clamp(.61px,.115vw,1.25px)}
+ #toast{top:calc(var(--pad) + 135*var(--u));font-size:max(12px,calc(16*var(--u)))}
+ #state{top:calc(var(--pad) + 190*var(--u));font-size:max(12px,calc(14*var(--u)))}
+}
+@media(max-width:560px){.keys{display:grid;width:100%;grid-template-columns:auto auto auto}.right b{display:none}.right button{padding:0 12px}.tag{letter-spacing:.05em}.intro{margin-bottom:4vh}.choice{width:min(90vw,338px)}.profile{display:none}.choice button{min-width:100%}.first{font-size:12px}}
+@media(max-height:590px) and (min-aspect-ratio:107/100){
+ :root{--d:16px;--edge:4.8vw}
+ .intro{font-size:clamp(8px,1.85vh,11px)}
+ .choice{min-width:195px}.choice button{font-size:13px!important}
+ .first{display:none}.kartLabel{margin-bottom:1.3em;font-size:max(1.27em,13px)}
+ .keys{gap:13px;max-width:100%}.profile{display:none}
+ #dash{--u:max(.53px,.135vh)}
+}
+@media(max-height:420px){
+ :root{--d:6px}.intro h1{display:flex;align-items:center;gap:1em}.intro h1 .brand{width:7.1em}
+ .intro h1 span{font-size:2.47em;margin:0}.keys{font-size:11px;gap:.9em}
+ .right b,.first,.profile{display:none}.choice{min-width:170px}.choice button{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[data-view=race] #message{top:auto;bottom:calc(var(--pad) + 154*clamp(.65px,min(.075vw,.133vh),2.45px))}
+
+@media(max-width:345px){
+ #dash{--u:min(.61px,calc((100vw - 2*var(--pad) - 9px)/506))}
+}
+
+/* P1 landscape cockpit · sizes in CSS px (Android WebView uses dp). */
+:root{--edge:clamp(18px,4.9vw,88px);--d:clamp(6px,3vh,38px);--pad:clamp(10px,1.75vw,32px);--bottom:clamp(20px,6.9vh,56px);--u:clamp(.51px,min(.076vw,.164vh),1.12px);--safeL:max(var(--pad),env(safe-area-inset-left));--safeR:max(var(--pad),env(safe-area-inset-right));--safeT:max(var(--d),env(safe-area-inset-top));--rail:clamp(146px,24.6vw,270px);--tool:clamp(45px,11.5vh,64px)}
+body,button,canvas,html{touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
+button{transform:none!important}
+button:active{filter:brightness(.86)}
+#pre{padding:12px}
+.preStatus{letter-spacing:0;flex-wrap:wrap;gap:4px;font-size:13px}
+#loadText{max-width:85%}
+#menu{background:linear-gradient(90deg,#040b10e8,#040b1099 26%,#05101200 58%),linear-gradient(0deg,#051015de,transparent 31%,transparent 75%,#060f146b)}
+#menu .right{gap:8px}
+#menu .right button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #fff3;background:#08121ca8;height:44px;padding:0 13px;min-width:44px;font-size:13px;font-weight:600;border-radius:6px;margin:0}
+#menu .right #sound{width:44px;padding:0}
+#menu .right .icon{width:21px;height:21px}
+#menu .right #camMenu{min-width:110px}
+#menu .intro{margin:auto 0;bottom:0;font-size:clamp(9px,min(1.55vw,2.9vh),22px)}
+#menu h1{display:block}
+#menu h1 .brand{width:12.1em}
+#menu h1 span{font-size:2.9em;margin-top:.18em}
+#menu h2{font-size:3.05em}
+#menu .kartLabel{font-size:max(1.33em,13px);margin:.95em 0 1.57em}
+#menu .choice{width:clamp(190px,27vw,380px);min-width:0}
+#menu .choice button{font-size:clamp(15px,3.15vh,22px)!important;height:clamp(46px,11.6vh,69px);min-height:44px}
+#menu .first{display:none}
+#menu .keys{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;color:#fff;font-size:clamp(12px,2.27vh,18px);margin:0;width:auto}
+#menu .keys span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#menu .keys svg{color:var(--green);width:1.6em;height:1.6em}
+#menu .keys i{width:1px;height:1.05em;background:#ffffff55}
+#menu .profile{display:flex;align-items:center;gap:1em;font-size:clamp(12px,2.3vh,19px)}
+#route{width:clamp(72px,11vw,155px)}
+#menu .profile b{font-size:1.25em}
+#menu .profile div{min-width:4.9em;gap:0}
+#menu .profile span{white-space:nowrap}
+[data-view=pause] #menu .kartLabel,[data-view=pause] #menu footer{display:none}
+[data-view=pause] #menu .choice{margin:1.6em 0 3em}
+[data-view=pause] #extra{margin-top:.25em}
+[data-view=pause] #extra button{justify-content:flex-start;font-size:clamp(13px,2.8vh,21px)!important}
+#dash{--u:inherit}
+#telemetry{display:none}
+#timing{left:var(--safeL);top:var(--safeT);width:calc(262 * var(--u))}
+#map{top:var(--safeT);left:calc(var(--safeL) + 271 * var(--u));width:calc(196 * var(--u))}
+#speed{right:var(--safeR);top:var(--safeT);bottom:auto;width:calc(217 * var(--u))}
+#toast,#state{top:var(--safeT);font-size:clamp(11px,2.8vh,17px);height:2.65em;gap:.65em;padding:.35em .85em}
+#state{top:calc(var(--safeT) + 3.16em);font-size:clamp(10px,2.62vh,16px)}
+#message,[data-view=race] #message{top:23vh;bottom:auto;font-size:clamp(12px,2.8vh,19px);pointer-events:none}
+#control,#rotate{display:none}
+[data-view=race] #control{display:block}
+#control{position:absolute;inset:0;pointer-events:none}
+#control button,#stick,#pedals{pointer-events:auto;touch-action:none}
+#control button{font-weight:700;text-shadow:0 1px 4px #0007;display:flex;align-items:center;justify-content:center}
+.tools{display:flex;position:absolute;top:var(--safeT);right:calc(var(--safeR) + 217 * var(--u) + 9px);gap:7px}
+.tools button{background:#081318b8;width:var(--tool);height:var(--tool);border:1px solid #fff4;border-radius:7px}
+.tools svg{width:52%;height:auto}
+#pauseBtn svg{fill:white;width:50%}
+#control #reset{position:absolute;left:var(--safeL);top:calc(var(--safeT) + 120 * var(--u) + 5px);min-height:44px;font-size:clamp(11px,2.1vh,15px);gap:.5em;padding:0 11px;border-radius:5px;background:#09121793;overflow:hidden}
+#reset.hold::before{content:'';position:absolute;bottom:0;height:3px;width:100%;background:var(--green);transform-origin:left;animation:hold .5s linear both}
+@keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media(max-height:365px){
+ #menu .intro{font-size:clamp(8px,2.72vh,10px)}
+ #menu h1{display:flex;align-items:center;gap:1em}
+ #menu h1 .brand{width:8em}
+ #menu h1 span{margin:0;font-size:2.65em}
+ #menu .kartLabel{margin:1em 0}
+ #menu .profile div{display:none}
+ #menu .choice button{height:44px}
+ [data-view=pause] #menu .choice{margin:1em 0 0}
+}
+@media(max-width:740px),(max-aspect-ratio: 3/2){
+ #map{display:none}
+ #toast,#state{left:46%}
+}
+@media(max-width:620px){
+ #menu .profile{display:none}
+ #menu .tag{font-size:11px;gap:5px}
+ #menu .tag .stripes{margin-right:0}
+ #toast,#state{top:calc(var(--safeT) + 120 * var(--u) + 6px);left:50%}
+ #state{top:calc(var(--safeT) + 120 * var(--u) + 37px)}
+ #message,[data-view=race] #message{top:42vh}
+ #menu h1 .brand{width:6.7em}
+ #menu h1 span{font-size:2.2em}
+}
+@media(max-height:305px){
+ #menu footer,#menu .tag,[data-view=pause] #menu h2{display:none}
+ #menu header{justify-content:flex-end}
+ #control #reset{min-height:36px}
+ 
+}
+@media(orientation:portrait){
+ #rotate{display:flex;position:absolute;inset:0;z-index:7;flex-direction:column;align-items:center;justify-content:center;gap:25px;background:#0b1111;font-size:16px;letter-spacing:2px}
+ #rotate .brand{width:112px}
+}
+
+[data-view=pause] #menu h1{display:none}
+.axis{--size:clamp(46px,14vh,78px);--clr:#deff68;position:absolute;bottom:var(--bottom);display:flex;align-items:center;justify-content:space-between;border-radius:99px;background:linear-gradient(135deg,#ffffff38,#17223159 40%,#17233180);box-shadow:inset 0 0 0 1px #ffffff91,inset 0 2px 5px #fff4,0 4px 12px #0003;backdrop-filter:blur(6px);color:white;text-shadow:0 1px 4px #000}
+.axis>*{pointer-events:none}
+#stick{left:calc(var(--safeL) + 2vw);width:min(34vw,72vh);height:var(--size)}
+#pedals{right:calc(var(--safeR) + 3vw);width:var(--size);height:54vh;flex-direction:column}
+.axis b,.axis output{display:grid;place-items:center;width:var(--size);height:var(--size);font:bold calc(var(--size)*.23) Arial,sans-serif}
+#stick b{font-size:calc(var(--size)*.55)}
+#pedals b:first-child{color:#dcff69}
+#pedals b:nth-of-type(2){color:#ffaca0}
+#pedals.neg{--clr:#ff796c}
+.axis i{position:absolute;inset:calc(var(--size)*.5 - 2px) calc(var(--size)/2);background:#fff5;border-radius:10px}
+#pedals i{inset:calc(var(--size)/2) calc(var(--size)*.5 - 2px)}
+.axis i:before,.axis i:after{content:'';position:absolute;background:var(--clr);height:100%;right:50%;width:var(--amount,0)}
+.axis.neg i:before{left:50%}
+#pedals i:before{width:100%;height:var(--amount,0);bottom:50%;left:0}
+#pedals.neg i:before{top:50%}
+.axis i:after{width:2px;height:16px;top:-6px;background:white}
+#pedals i:after{width:16px;height:2px;left:-6px;top:50%}
+.axis output{position:absolute;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 32% 12%,#ffffff9c,transparent 38%),linear-gradient(#b6cfde60,#1d2b3ebd);box-shadow:inset 0 0 0 1.5px #fffe,inset 0 -2px 6px #fff5,0 3px 9px #0004;font-size:calc(var(--size)*.27)}
+#stick output{left:calc(var(--size)/2 + (100% - var(--size)) * var(--v,0.5));transform:translateX(-50%)}
+#pedals output{top:calc(var(--size)/2 + (100% - var(--size)) * var(--v,0.5));transform:translateY(-50%)}
+.axis:not([style]) output{font-size:calc(var(--size)*.49)}
+#editor{display:none}
+body.editing #menu,body.editing #control button:not(.pressPad),body.editing #dash{display:none!important}
+body.editing #control{display:block;z-index:20;background:#08142044}
+body.editing .focusAxis{outline:2px solid var(--green);outline-offset:3px}
+body.editing #editor{position:absolute;display:grid;z-index:21;inset:0 0 auto;background:#0c161eee;color:white;padding:4px var(--safeR) 4px var(--safeL);font:600 clamp(12px,1.65vw,17px) Arial,sans-serif}
+#editor div,#editor label{display:flex;align-items:center;gap:1.5vw;height:43px}
+#editor strong{color:var(--green)}
+#editor span{opacity:.8;font-weight:400}
+#editor button{background:#ffffff1c;border:0;padding:0 1.8vw;height:38px;color:white;border-radius:8px;font:inherit}
+#editor #defaults{margin-left:auto}
+#editor #apply{background:var(--green);color:#101720}
+#editor label{flex:1;min-width:0}
+#editor input{flex:1;min-width:0;width:0;height:38px;accent-color:var(--green);touch-action:none}
+#editor output{width:4.4em;font-variant-numeric:tabular-nums}
+.axis:not(.neg) output{font-weight:700}
+@media(max-width:610px){#editor span,#menu .tag{display:none}}
+#direction{display:flex;width:100%;gap:6px;margin-bottom:6px}
+#menu #direction button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;min-width:0;min-height:38px;height:clamp(38px,9vh,56px);background:#0b1519b8;color:#fff;border:1px solid #ffffff5c;font-size:clamp(13px,2.6vh,19px)!important}
+#menu #direction [aria-pressed=true]{color:var(--green);border-color:var(--green);background:#263616cc}
+#direction b{font:600 .94em Grid,sans-serif;opacity:.9}
+[data-view=pause] #direction{display:none}
+[data-view=menu] #menu .kartLabel{margin:.66em 0 1em}
+@media(max-height:405px){[data-view=menu] #menu h1{display:flex;align-items:center;gap:1em}[data-view=menu] #menu h1 .brand{width:8em}[data-view=menu] #menu h1 span{font-size:2.55em;margin:0}}
+@media(max-height:310px){#menu .kartLabel{display:none}}
+#zone,#tuning{display:none}
+[data-view=race]:not(.tilt) #zone{display:block;position:absolute;inset:0 42% 0 0;pointer-events:auto;touch-action:none}
+[data-view=race] #stick{pointer-events:none}
+#control{overflow:hidden}
+#control .tools,#control #reset{z-index:3}
+#control #pedals{z-index:2}
+[data-view=race].tilt #stick{opacity:.6;scale:.68;transform-origin:bottom left}
+#editor #tune{color:var(--green)}
+body.adjust #editor div:nth-child(2),body.adjust #chosen,body.adjust #control{display:none!important}
+body.adjust #tuning{display:flex;position:absolute;inset:50px 0 0;z-index:24;flex-direction:column;justify-content:space-evenly;background:#07111cef;color:white;padding:0 5vw;font:600 clamp(12px,3.4vh,18px) Arial,sans-serif}
+#tuning button{display:inline-flex;font:inherit;background:#ffffff1c;color:white;border:0;border-radius:8px;padding:10px 18px;margin-right:10px}
+#tuning .selected{background:var(--green);color:#0b141b}
+#sliders{display:grid;grid-template-columns:1fr 1fr;gap:1vh 5vw}
+#sliders label{display:flex;align-items:center;gap:1vw;height:clamp(40px,12vh,74px)}
+#sliders input{flex:1;width:0;min-width:0;accent-color:var(--green);height:100%;touch-action:none}
+#sliders output{width:4em;color:var(--green);text-align:right}
+#hint{color:#d3dce5;font-size:.95em}
+@media(max-width:600px){#editor #chosen{display:none}}
+#control .pressPad,[data-view=race].tilt #control #pedals{display:none}
+:is([data-view=race].tilt,body.editing.editPads) #control .pressPad{display:flex;position:absolute;bottom:var(--bottom);width:clamp(100px,18vw,200px);height:clamp(82px,27vh,168px);flex-direction:column;gap:5px;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#ffffff40,#091422a6 64%);backdrop-filter:blur(5px);border:1px solid #ffffff9c;border-radius:clamp(24px,7vh,45px);color:#fff;box-shadow:inset 0 2px 4px #fff5;font-size:clamp(15px,4vh,26px)}
+.pressPad:before{content:'';position:absolute;bottom:0;left:0;right:0;height:var(--fill,0%);background:var(--accent);opacity:.48;z-index:-1}
+.pressPad output{font:italic 800 clamp(22px,7vh,42px) Grid,sans-serif}
+#control .pressPad.active{outline:2px solid var(--accent)}
+#brakeTap{left:5vw;--accent:#ff6956}
+#gasTap{right:5vw;--accent:#ceff38}
+.pressPad b{color:var(--accent)}
+[data-view=race].tilt #control #stick{left:50%!important;top:auto!important;bottom:var(--bottom)!important;transform:translateX(-50%);scale:1;--size:32px!important;width:26vw!important;height:32px!important;opacity:.82}
+[data-view=race].tilt #stick output{font-size:11px}
+
+body.editing.editPads #control .axis{display:none}
+#control .pressPad>*{pointer-events:none}
+#control .pressPad{container-type:size}
+#control .pressPad output{font-size:min(30cqh,25cqw,42px)}
+#control .pressPad b{font-size:min(22cqh,21cqw,24px)}
+#control .pressPad.focusAxis{outline-offset:3px}
+body.editing #control .pressPad.focusAxis{outline:2px solid var(--green)}
+body.tilt[data-view=race] #control #stick{pointer-events:none}
+
+#menu #fullscreen[hidden]{display:none}
+#rotate{z-index:100}
+html,body{overscroll-behavior:none}
+@media(max-width:740px){#menu .tag{display:none}#menu header{justify-content:flex-end}#menu .right{gap:5px}#menu .right button{padding:0 9px}}
+@media(max-height:300px){#menu footer{display:none}#menu .right button{height:36px}#menu .intro{margin:auto 0}#menu .choice button{min-height:37px;height:37px}}
+@media(orientation:landscape){#brakeTap,#gasTap,#stick,#pedals{touch-action:none}}
+#menu .right #assist{min-width:95px;padding:0 11px;gap:7px}
+#assist b{font:700 14px/1.1 "PingFang SC",Arial,sans-serif;color:#fff}
+#assist span{display:block;width:23px;height:13px;background:#ffffff55;border-radius:9px;padding:2px}
+#assist span:before{display:block;content:'';background:white;width:9px;height:9px;border-radius:50%}
+#menu .right #assist[aria-pressed=true]{background:#1c2b17ed;border-color:#d3ff6999}
+#assist[aria-pressed=true] span{background:var(--green)}
+#assist[aria-pressed=true] span:before{transform:translateX(10px);background:#112216}
+#assist[aria-pressed=true] b{color:var(--green)}
+#coachInfo{display:none}
+body.easy[data-view=race] #coachInfo{display:block;position:absolute;top:var(--safeT);left:50%;transform:translateX(-50%);padding:7px 11px;border-radius:6px;color:var(--green);background:#0a161dd6;font-size:13px;font-weight:bold;white-space:nowrap}
+body.easy[data-view=race] #coachInfo.slow{color:#ffc084}
+@media(max-width:835px){#menu header .tag{display:none}#menu header{justify-content:flex-end}}
+@media(max-width:605px){#menu .right #camMenu{min-width:42px}#viewName{display:none}#menu .right{gap:4px}#menu .right button{font-size:13px;padding:0 7px}}
+@media(max-aspect-ratio:17/10),(max-width:655px){body.easy[data-view=race] #coachInfo{top:calc(var(--safeT) + var(--tool) + 8px)}}
+#menu .right #assist b{display:inline!important;white-space:nowrap} #menu .right #assist{min-width:108px}
+#levels{margin:auto;width:min(90vw,454px);max-height:96vh;padding:clamp(10px,3.7vh,24px) 20px;color:white;background:#111d24fa;border:1px solid #ffffff38;border-radius:16px;box-shadow:0 12px 55px #0008}
+#levels::backdrop{background:#070e15a6}
+#levels div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#levels strong{font-size:18px}
+#power{font:italic 800 28px Grid;color:var(--green)}
+#levels input{width:100%;height:40px;accent-color:var(--green);margin:0;touch-action:none}
+#levels button{display:block;padding:0 10px;min-height:38px;font:600 14px sans-serif;border-radius:7px;background:#ffffff13;color:#fff;border:1px solid transparent}
+#levels .picks button{flex:1}
+#levels .pick{border-color:var(--green);color:var(--green);background:#293a25}
+#levels p{font-size:14px;line-height:1.45;margin:12px 0;color:#dbe7e9;min-height:2.9em}
+#levels #useLevel{background:var(--green);color:#101713;width:48%}
+@media(max-height:280px){#levels p{margin:4px 0}}
+</style>
+</head>
+<body data-view="load">
+<canvas id="road" aria-label="P1 日场三维赛道"></canvas>
+<div id="grade"></div>
+<div id="pre" class="cover">
+ <div class="preLogo"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg></div>
+ <div class="progress"><i id="bar"></i></div><div class="preStatus"><span id="loadText">正在准备赛道</span><b id="percent">0%</b></div>
+ <button id="retry" hidden>重新加载</button>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+ <defs>
+  <symbol id="p1" viewBox="0 0 209 89">
+   <path fill="currentColor" d="M21 2h100q17 0 13.8 14.1L128 44q-2.7 12.9-18.6 12.9H43.8l-7.4 30H4.7l12.4-49.3h79.8l3.7-14.7H15.8z"/>
+   <path class="acid" d="M161 2h43.5l-21.3 84.9h-33.6l15.6-62.3h-22.7l1.7-7z"/>
+   <path fill="currentColor" opacity=".43" d="M46.5 65.1h86l-1.4 5.3H45.1zm-2.8 11.5h58l-1.3 5.3H42.4z"/>
+  </symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15.6 8.1a5.5 5.5 0 0 1 0 7.8m2.9-10.8a9.8 9.8 0 0 1 0 13.8"/><path id="xmark" d="M16 9l6 6m0-6l-6 6"/></symbol>
+  <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ 
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 6.5h3l1.8-2.7h6.4L17 6.5h3A2 2 0 0 1 22 8.5V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="wheel" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M3.5 14q12.5-5 25 0M16 29v-9M4 14l9 4M28 14l-9 4"/><circle cx="16" cy="17" r="3"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.7 8.7 0 1 1 1 7"/></symbol>
+ </defs>
+</svg>
+<main id="menu" class="cover">
+ <header>
+  <div class="tag"><i class="stripes"></i><span>顺德</span><div class="line"></div><svg class="icon"><use href="#sun"/></svg>日场练习</div>
+  <div class="right"><button id="assist" aria-haspopup="dialog"><span></span><b>轻松驾驶</b></button><button id="fullscreen">全屏</button><button id="layoutBtn">操控布局</button>
+   <button id="sound" title="开关声音 · M" aria-label="开关声音" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg></button>
+   <button id="camMenu" aria-label="切换起步视角"><svg class="icon"><use href="#cam"/></svg><span id="viewName">头盔视角</span></button>
+  </div>
+ </header>
+ <section class="intro" data-enter>
+  <h1>
+   <svg class="brand" viewBox="0 0 209 89" aria-label="P1" role="img"><use href="#p1"/></svg>
+   <span>国际赛车场</span>
+  </h1>
+  <h2>已暂停</h2>
+  <div class="kartLabel"><b class="plate">41</b><span>KR2</span><i></i>ROTAX 125 SENIOR MAX</div>
+  <div class="choice">
+   <div id="direction" role="group" aria-label="行驶方向">
+    <button id="forward" aria-pressed="true">正跑<b>T1 → 18</b></button>
+    <button id="reverse" aria-pressed="false">反跑<b>T18 → 1</b></button>
+   </div>
+   <button id="launch"><span>开始驾驶</span><svg class="icon"><use href="#go"/></svg></button>
+   <div id="extra">
+    <button id="new">回到发车格</button>
+    <button id="home">返回主画面</button>
+   </div>
+  </div>
+  <div class="first"><span>飞驰圈</span>越过起终点线开始计时</div>
+ </section>
+ <footer>
+  <div class="keys"><span><svg class="icon"><use href="#wheel"/></svg>左手落点回中</span><i></i><span>右手上滑给油，下滑刹车</span></div>
+  <div class="profile"><canvas id="route" width="256" height="122" aria-label="赛道平面图"></canvas><div><span>全长约 <b>849</b> m</span><span><b>18</b> 个弯</span></div></div>
+ </footer>
+</main>
+<div id="dash" class="cover">
+ <canvas id="timing"></canvas><canvas id="map"></canvas>
+ <canvas id="telemetry"></canvas><canvas id="speed"></canvas>
+ <div id="toast"><span></span><b></b></div>
+ <div id="state"></div>
+</div>
+
+  <div id="control"><div id="coachInfo">辅助开启</div>
+   <div class="tools">
+    <button id="cameraBtn" aria-label="切换视角"><svg class="icon"><use href="#cam"/></svg></button>
+    <button id="pauseBtn" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+   </div>
+   <button id="reset" aria-label="长按复位"><svg class="icon"><use href="#again"/></svg><span>长按复位</span></button>
+   <button id="brakeTap" class="pressPad"><b>刹车</b><output>0%</output></button>
+   <button id="gasTap" class="pressPad"><b>油门</b><output>0%</output></button>
+   <div id="zone"></div><div id="stick" class="axis" aria-label="左右转向"><b>‹</b><i></i><b>›</b><output>↔</output></div>
+   <div id="pedals" class="axis" aria-label="上油门下刹车"><b>油门</b><i></i><b>刹车</b><output>↕</output>
+   </div>
+  </div>
+  <section id="editor">
+ <div><strong id="chosen"></strong><button id="tune">手感设置</button><button id="defaults">恢复默认</button><button id="discard">取消</button><button id="apply">保存</button></div>
+ <div><label>长度<input type="range" id="lengthAxis" min="0" max="100"><output id="lenVal"></output></label><label>宽度<input type="range" id="widthAxis" min="0" max="100"><output id="widVal"></output></label></div>
+ </section>
+ <section id="tuning"><div><button id="modeFloat">浮动转向</button><button id="modeTilt">重力转向</button></div><div id="sliders"></div><small id="hint"></small></section><dialog id="levels" aria-label="驾驶辅助"><div><strong>驾驶辅助</strong><output id="power"></output></div>
+<input id="strength" type="range" min="0" max="100" step="1" aria-label="辅助强度">
+<div class="picks"><button data-n="0">手动</button><button data-n="35">轻度</button><button data-n="70">标准</button><button data-n="100">轻松</button></div>
+<p id="effect"></p><div><button id="cancelLevel">取消</button><button id="useLevel">应用</button></div></dialog>
+<div id="message"></div>
+  <div id="rotate"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg>请横屏驾驶</div>
+<script src="game.js?v=land1"></script>
+</body></html>
