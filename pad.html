@@ -879,25 +879,37 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
 }
 
 #menu #activityNav #driveSetup[data-special="1"]{color:var(--green);border-color:#cfff4088}
-body[data-view=pause] #menu #activityNav #driveSetup{display:none}
-#driving{color:#f7f9f6;background:#0d161bec;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:10px;padding:0;max-width:none;width:min(94vw,31em);max-height:93dvh;font-size:clamp(14px,min(1.2vw,2svh),22px);overscroll-behavior:contain;box-shadow:0 20px 90px #0008;scrollbar-width:thin}
+#driving{color:#f7f9f6;background:#0d161bec;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:10px;padding:0;max-width:none;width:min(94vw,31em);max-height:95dvh;font-size:clamp(14px,min(1.24vw,1.98svh),22px);overscroll-behavior:contain;box-shadow:0 20px 90px #0008;scrollbar-width:thin}
 #driving::backdrop{background:#030808aa}
-#driving form{display:grid;gap:1.15em;padding:1.4em 1.6em 1.6em}
+#driving form{display:grid;gap:1.02em;padding:1.25em 1.6em 1.55em}
 #driving header{position:static;display:flex;align-items:center;justify-content:space-between}
 #driving h2{font-size:1.45em;line-height:1;margin:0;font-weight:800;display:flex;align-items:center;gap:.24em}
 #driving .stripes{font-size:.8em;margin-left:.15em}
 #driveClose{height:2.55em;width:2.55em;display:grid;place-items:center;border-radius:4px}
 #driveClose svg{stroke:currentColor;width:1.65em;stroke-width:2;fill:none}
-.drivePhysics b{color:var(--green)}
-#driving fieldset{border:0;margin:0;padding:0;min-width:0}
-#driving legend{font-weight:700;padding:0;margin:0 0 .56em}
+.drivePhysics{color:var(--green);font-size:.84em;letter-spacing:.08em;font-weight:700;margin:0 auto 0 1.2em;padding:.08em 0 .08em 1em;border-left:1px solid #ffffff47}
 #driving .options{display:flex;gap:.5em}
 #driving .options button{flex:1;min-height:3em;background:#ffffff0b;border:1px solid #ffffff40;border-radius:4px;font-weight:700}
 #driving .options [aria-pressed=true]{border-color:var(--green);color:var(--green);background:#d0ff4014}
 #driving :is(.options button,#driveClose):hover{background:#ffffff22}
+#driving .options button[aria-pressed=true]:hover{color:var(--green);background:#d0ff4029}
 #driving button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#driving p{font-size:.94em;margin:.6em 0 0;min-height:3.2em;line-height:1.6;color:#c4cdd1}
-.driveResult{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.96em;border-top:1px solid #ffffff23;padding-top:1.1em}
+#guideControls{display:grid;gap:1.05em;padding-top:.15em}
+.assistAxis{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0}
+.assistAxis label{display:flex;align-items:center;gap:.5em;font-weight:650}
+.assistAxis svg{width:1.27em;height:1.27em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.assistAxis output{font:600 1.56em/1 Grid,sans-serif;color:var(--green);justify-self:end;font-variant-numeric:tabular-nums}
+.assistAxis small{font-size:.78em;line-height:1.3;color:#acbabe}
+.assistAxis small:last-child{text-align:right}
+.assistAxis input{display:block;min-width:0;width:100%;grid-column:1/-1;margin:0;height:1.85em;min-height:26px;font:inherit;cursor:pointer;accent-color:var(--green);appearance:none;background:linear-gradient(to right,var(--green) var(--fill),#465359 var(--fill)) center/100% .28em no-repeat}
+.assistAxis input::-webkit-slider-thumb{appearance:none;width:1em;height:1em;border:2px solid #0b171b;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #ffffff4a}
+.assistAxis input::-moz-range-thumb{width:.83em;height:.83em;border:2px solid #0b171b;border-radius:50%;background:white}
+.assistAxis input:focus-visible{outline:1px solid #dce7ea;outline-offset:-1px;border-radius:4px}
+.assistAxis input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #d0ff4077}
+#driving p{font-size:.9em;margin:0;line-height:1.6;color:#d1dadd}
+#assistInfo{min-height:3.2em;text-wrap:balance}
+#driving #driveLapNote{color:#ffe298;font-size:.82em}
+.driveResult{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.96em;border-top:1px solid #ffffff23;padding-top:.88em}
 #driveBest{font:700 1.34em Grid;color:var(--green)}
 #driveApply{display:flex;align-items:center;justify-content:space-between;min-height:2.9em;padding:.65em 1.1em;font-size:1.12em;font-weight:800;border-radius:4px;color:#0a100c;background:var(--green)}
 #driveApply:hover{background:#ddff7b}
@@ -914,12 +926,25 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
  #menu #activityNav :is(button,#tracksBtn){font-size:clamp(12px,3.5vw,15px);letter-spacing:0}
  #driving form{padding:1em;gap:.95em}
 }
-@media(max-height:510px) and (min-aspect-ratio:107/100){
- #driving{width:min(94vw,48em);font-size:clamp(12px,2.85svh,15px)}
- #driving form{grid-template-columns:1fr 1fr;gap:.8em 1.5em;padding:.8em 1.25em}
+@media(max-height:660px){
+ #driving form{padding:.8em 1.1em 1em;gap:.72em}
+ #guideControls{gap:.66em}
+}
+@media(max-width:365px){
+ #driving .options{gap:.38em}
+ #driving .options button{padding:.15em;font-size:.9em}
+}
+@media(max-height:530px) and (min-aspect-ratio:107/100){
+ #driving{width:min(96vw,52em);font-size:clamp(12px,3.65svh,15px)}
+ #driving form{grid-template-columns:1fr 1fr;gap:.62em 1.3em;padding:.7em 1.1em .9em}
  #driving header{grid-column:1/-1}
+ #guideControls{grid-column:2;grid-row:2/6;align-self:center;gap:.9em}
+ #driving form:has(#guideControls[hidden]){grid-template-columns:1fr}
+ #driving:has(#guideControls[hidden]){width:min(95vw,33em)}
+ #driving .options{gap:.35em}
+ #driving .options button{min-height:2.65em;padding:.2em;font-size:.9em}
  .driveResult{padding:0;border:0}
- #driving .options button{min-height:2.85em}
+ #driveApply{min-height:2.65em;padding:.38em .8em;grid-column:1}
 }
 @media(max-width:423px) and (min-aspect-ratio:107/100){
  #menu #activityNav :is(button,#tracksBtn){padding:0 .4em}
@@ -1031,15 +1056,31 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 <div id="message"></div>
 <dialog id="driving" aria-labelledby="driveTitle">
  <form method="dialog">
-  <header><h2 id="driveTitle"><i class="stripes"></i>驾驶设置</h2>
+  <header><h2 id="driveTitle"><i class="stripes"></i>驾驶设置</h2><span class="drivePhysics">高拟真</span>
    <button id="driveClose" aria-label="取消" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
   </header>
-  <section class="drivePhysics"><b>高拟真</b><p>轮胎响应随轮载变化。转向、刹车和压路肩都会影响抓地。车辆参数由仿真估算。</p></section>
-  <fieldset><legend>操作方式</legend>
-   <div class="options"><button id="driveManual" type="button">手动</button><button id="driveAssist" type="button">油刹辅助</button></div>
-   <p id="assistInfo"></p>
-  </fieldset>
+  <div class="options" role="group" aria-label="操作方式">
+   <button id="driveManual" type="button">手动</button>
+   <button id="driveAssist" type="button">油刹辅助</button>
+   <button id="driveGuide" type="button">轻松驾驶</button>
+  </div>
+  <div id="guideControls">
+   <div class="assistAxis">
+    <label for="turnLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.3 10Q12 8 20.7 10M3.5 12Q11 12 11 21M20.5 12Q13 12 13 21"/></svg>转向辅助</label>
+    <output id="turnValue" for="turnLevel"></output>
+    <input type="range" id="turnLevel" min="0" max="100" step="1" value="0">
+    <small>自己转向</small><small>自动跟弯</small>
+   </div>
+   <div class="assistAxis">
+    <label for="pedalLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M4 10l2 1M12 5v2M20 10l-2 1M12 15l4-6"/><circle cx="12" cy="16" r="1.5"/></svg>油刹辅助</label>
+    <output id="pedalValue" for="pedalLevel"></output>
+    <input type="range" id="pedalLevel" min="0" max="100" step="1" value="0">
+    <small>自己控速</small><small>弯前减速</small>
+   </div>
+  </div>
+  <p id="assistInfo"></p>
   <div class="driveResult"><span id="driveResultName"></span><b id="driveBest"></b></div>
+  <p id="driveLapNote" hidden>更改辅助后，本圈不计成绩。下次过线重新计时。</p>
   <button id="driveApply" type="submit">应用设置<svg class="icon"><use href="#go"/></svg></button>
  </form>
 </dialog>
@@ -1143,12 +1184,12 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 
 <script>
 (() => {
-  const file = 'assets/72166d0f12a061919c49.js';
+  const file = 'assets/6039907fc1e589a38afa.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-chZtDxKgYZGcSQfMzClHjtmhH6gTgW/QlXA5sCw6NbI=';
+    script.integrity = 'sha256-YDmQf8HliaOK+rG2b+iZ34LW0OzyveJHdWS5EOmIOIg=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
