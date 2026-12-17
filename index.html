@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1111">
 <meta name="page-type" content="software"><meta name="site-kind" content="gaming">
 <title>P1 国际赛车场 · 顺德自由练习</title>
-<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。左摇杆转向，右摇杆上推给油、下拉制动，也支持键盘和鼠标。">
+<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。键鼠、手柄与方向盘踏板共用一个日场赛道，支持正反跑。右摇杆转向，L2 刹车，R2 给油。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230f1615'/%3E%3Cpath fill='%23d8ff3d' d='M8 9h19l-2 11-3 3H11l-1 8H4L7 17h12l1-3H7zm21 0h6l-4 22h-6z'/%3E%3C/svg%3E">
 <style>@font-face{font-family:Grid;src:url("assets/215a93c696f442034a46.woff2") format('woff2');font-style:normal;font-display:swap;font-weight:600}
 @font-face{font-family:Grid;src:url("assets/59b48100622b2dea5b10.woff2") format('woff2');font-style:italic;font-display:swap;font-weight:800}
@@ -163,13 +163,9 @@ kbd+kbd{margin-left:-.37em}
 #menu[data-pad=ps] #launch b,#menu[data-pad=ps] #extra b,#menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-family:Arial,sans-serif;font-weight:600}
 #menu[data-pad=ps] #launch b{font-size:1.08em}
 #menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-size:1.05em}
-#connectKeys{display:none}
 .first i{font-style:normal}
 #menu:is([data-pad=ps],[data-pad=standard]) .first i,.first i+i{display:none}
 #menu:is([data-pad=ps],[data-pad=standard]) .first i+i{display:inline}
-[data-controller=pad] #menu:not([data-pad=ps],[data-pad=standard]) #kbKeys{display:none}
-[data-controller=pad] #menu:not([data-pad=ps],[data-pad=standard]) #connectKeys{display:flex;flex-wrap:wrap}
-#connectKeys .stick{background:white;color:#172018;border-radius:50%;box-shadow:none;font-weight:700}
 [data-view=menu] .kartLabel{margin-bottom:1.52em}
 #direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em;margin-bottom:.65em}
 #direction button{display:flex;justify-content:center;min-width:0;min-height:38px;height:2.85em;padding:0 .32em;gap:.62em;font-size:max(.84em,12px);color:#e9edefd9;background:#0b151989;border:1px solid #ffffff4a;border-radius:.17em;transition:background .14s,color .14s}
@@ -185,8 +181,184 @@ kbd+kbd{margin-left:-.37em}
  #direction button{gap:5px;font-size:11px!important}
  #direction b{font-size:.94em}
 }
-@media(max-width:400px){#connectKeys{font-size:11px;gap:.78em}}
 @media (max-width:360px) {#padKeys output{font-size:1em}#padKeys .stick{margin-right:.25em}#padKeys{column-gap:3px}}
+
+/* Independent wheel controls */
+#wSetup{background:#0b141ac4;gap:9px;color:#fff;font-size:14px;height:44px;border:1px solid #dfe8ee56}
+#wSetup:hover,#wSetup:focus-visible{color:var(--green);border-color:var(--green)}
+#wSetup .icon{stroke-width:1.7}
+#wSetup i,.wDev i{display:block;width:7px;height:7px;border-radius:50%;background:#899598;flex:none}
+#wSetup[data-status=ready] i,.wDev i.yes{background:var(--green);box-shadow:0 0 9px #d0ff4060}
+#wSetup[data-status=waiting] i{background:#ffd26a}
+#wPanel{padding:0;color:#f6fafb;box-sizing:border-box;background:#111c21;border:1px solid #455358;box-shadow:0 20px 100px #000a;width:min(842px,96vw);max-width:none;max-height:95vh;border-radius:7px;overflow:auto;color-scheme:dark;--gap:26px;scrollbar-width:thin}
+#wPanel::backdrop{background:rgba(4,11,15,.77);backdrop-filter:blur(6px)}
+#wPanel[open]{animation:wSlide .16s ease-out}
+@keyframes wSlide{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+#wPanel button:focus-visible,#wPanel select:focus-visible,#wPanel input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#wPanel button:disabled{opacity:.4;cursor:default;transform:none}
+.wContent{padding:0 var(--gap) var(--gap)}
+.wTop,.wDev,.wLink,.wStep,.wDisplay,.wLevel,.wActions{display:flex;align-items:center}
+.wTop{padding:15px var(--gap);background:#0b1418;border-bottom:1px solid #2c393e;gap:12px}
+.wTop .stripes{font-size:14px;margin-right:0}
+#wPanel #wTitle{display:block;transform:none;font-size:21px;margin:0;font-weight:780;letter-spacing:.035em;-webkit-text-stroke:0}
+.wCode{font:600 16px Grid;letter-spacing:1px;color:#8f9fa3;margin-left:5px}
+#wClose{width:38px;height:38px;background:#202c31;display:grid;place-items:center;margin-left:auto;border-radius:3px}
+#wClose:hover,.wLink:hover,#wEdit:hover,#wOff:hover{color:var(--green);background:#26363c}
+.wDev{gap:12px;padding:14px 0;justify-content:space-between}
+#wFound{min-width:0;display:grid;gap:4px;max-height:76px;overflow:auto}
+#wFound div{display:flex;gap:9px;align-items:center;font-size:13px;color:#cbd5d8;min-width:0}
+#wFound strong{font:600 16px Grid;color:var(--green)}
+#wFound span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wLink,#wEdit{padding:0 14px;min-height:38px;gap:8px;flex:none;border:1px solid #46555b;font-size:13px;border-radius:3px}
+.wLink svg{width:17px}
+.wGrid{display:grid;grid-template-columns:32% 1fr;gap:var(--gap)}
+.wScope{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 27%,#192a2e,#091114 75%);border:1px solid #2a373b;padding:14px 18px 18px;border-radius:4px;font-size:13px}
+.wDisplay{justify-content:space-between}
+.wScope output,#wLive,.wValue{font:600 18px Grid,"Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;color:#f2f7f8}
+#wAngle{color:var(--green)}
+.wDash{width:100%;height:160px;margin:2px auto 12px}
+.wLevel{gap:10px;margin-top:7px;white-space:nowrap}
+.wLevel output{display:block;width:40px;text-align:right}
+.wLevel>div{height:9px;background:#2e3a3e;flex:1;overflow:hidden}
+.wLevel i{display:block;width:100%;height:100%;background:var(--green);transform-origin:left;transform:scaleX(0)}
+#wBrake{background:#ff675c}
+.wDetails{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.wStep,.wDisplay{justify-content:space-between}
+#wStep{font-size:18px;line-height:1.45;letter-spacing:.03em}
+#wPhase{color:var(--green);font:600 17px Grid,"Microsoft YaHei UI",sans-serif;font-size:15px}
+#wGuide,#wHint{font-size:13px;line-height:1.6;letter-spacing:.015em;color:#bbc9cc;margin:6px 0}
+#wLive{font:500 13px/1.5 "Microsoft YaHei UI",sans-serif;color:var(--green);min-height:20px;overflow-wrap:anywhere}
+.wRow{display:grid;align-items:center;grid-template-columns:50px minmax(86px,1fr) minmax(96px,28%) 36px;gap:11px;padding:7px 0;border-bottom:1px solid #2c3a3f;font-size:14px}
+.wRow:last-child{border:0}.wRow>:last-child{justify-self:center}
+.wRow.wLegend{font-size:12px;color:#99a9af}
+.wRow[data-on=true]>label{color:var(--green);font-weight:700}
+.wRow select{background:#1a282d;color:white;border:1px solid #405157;border-radius:3px;font:500 13px "Microsoft YaHei UI",sans-serif;padding:6px;min-width:0;height:33px;width:100%;text-overflow:ellipsis}
+.wRow select:disabled{opacity:.71}
+.wRow input{accent-color:var(--green);cursor:pointer}
+.wRow input[type=checkbox]{width:18px;height:18px}
+.wRow input[type=range]{width:100%;min-width:0}
+.wRow input:disabled{cursor:default}
+.wTrim{display:grid;grid-template-columns:1fr 32px;gap:5px;align-items:center}
+.wValue{text-align:right;font-size:16px}
+#wHint{margin:14px 0;min-height:1.6em;color:#aebfc2}
+#wHint[data-bad=true]{color:#ffd077}
+.wActions{border-top:1px solid #364247;padding-top:16px;gap:12px;justify-content:end}
+.wActions button{min-height:43px;font-weight:650;border-radius:3px}
+#wOff{font-size:14px;color:#b9c9ce;margin-right:auto;padding:0 10px}
+#wGo{background:var(--green);color:#101714;min-width:156px;padding:0 18px;font-size:15px}
+#wGo:enabled:hover{background:#e0ff78}
+@media(max-width:745px){
+ #wPanel{--gap:16px}
+ .wGrid{grid-template-columns:minmax(168px,29%) 1fr;gap:14px}
+ .wScope{padding:10px}.wRow{gap:5px;grid-template-columns:44px minmax(70px,1fr) minmax(75px,26%) 30px}
+ .wLevel{gap:5px}
+}
+@media(max-width:640px){
+ .wGrid{display:block}
+ .wScope{display:grid;grid-template-columns:34% 1fr;gap:0 16px;align-items:center;margin-bottom:12px}
+ .wDisplay{grid-column:2;grid-row:1}
+ .wDash{grid-row:1/4;grid-column:1;max-height:88px;margin:0}
+ .wDetails{gap:3px}
+ .wTop{padding:9px var(--gap)}
+ .wDev{padding:8px 0}
+ #wPanel{--gap:13px}
+ .wActions{gap:6px;padding-top:10px;flex-wrap:wrap}
+ .wActions button,#wEdit,#wOff,#wGo{min-width:0;padding:0 9px;font-size:13px;min-height:40px}
+ #wHint{margin:9px 0}.wCode{display:none}
+}
+@media(max-width:470px){
+ .right{gap:1px}
+ #wSetup{padding:0 8px;height:38px;min-height:38px;font-size:12px;gap:5px}
+ #wSetup .icon,.wTop .stripes{display:none}.right button:not(#wSetup){padding:0 6px}
+ .wRow{font-size:12px;grid-template-columns:38px minmax(62px,1fr) minmax(64px,25%) 29px}
+ .wRow select{font-size:12px;padding:4px}
+ .wDev{gap:6px}.wLink{padding:0 8px;font-size:12px}
+}
+@media(max-width:360px){#wSetup i{display:none}.tag .line,.tag .icon{display:none}.wRow{gap:4px}.wTrim{grid-template-columns:1fr 24px}}
+@media(max-height:600px) and (min-width:641px){
+ #wPanel{--gap:15px}.wTop{padding:5px var(--gap)}.wDev{padding:7px 0}
+ .wScope{padding:9px 14px}.wDash{height:117px;margin:0}.wDetails{gap:0}
+ #wHint{margin:7px 0}.wRow{padding:4px 0}.wActions{padding-top:8px}
+}
+
+
+/* One device bar in the menu and in pause. Dialog styles remain scoped. */
+#menu>header{position:relative;z-index:1}
+#modes{display:flex;align-items:stretch;gap:3px;background:#0a131acc;border:1px solid #ffffff45;border-radius:5px;padding:3px;margin-right:1.1em}
+#modes button{margin:0;min-height:37px;height:2.65em;border-radius:3px;gap:.62em;padding:0 1em;font-size:clamp(13px,1vw,21px);border:0;background:transparent;color:#eef0f4;white-space:nowrap;font-weight:650}
+#modes button:hover{transform:none;background:#ffffff1a}
+#modes button[aria-pressed=true]{color:#12190c;background:var(--green)}
+#modes .icon{display:block;height:1.46em;width:1.46em}
+#modes #padBtn svg{width:1.7em}
+#modes #wSetup i{display:none}
+#inputInfo{display:flex;align-items:center;position:absolute;right:0;top:calc(100% + 10px);background:#091319cb;border-radius:3px;min-height:33px;padding:2px 10px;gap:10px;white-space:nowrap}
+#padStatus,#wheelStatus{position:static;margin:0;border:0;padding:0;font:550 clamp(12px,.9vw,20px)/1.4 "Microsoft Yahei",sans-serif}
+#padStatus i{display:block;border-radius:50%;background:#ffca6c;width:7px;height:7px}
+#padStatus[data-state=ready] i{background:var(--green)}
+#inputInfo #padLayout{margin:0;border-radius:0;padding:0 0 0 10px;height:auto;min-height:30px;background:transparent;color:var(--green);font-size:clamp(12px,.9vw,20px);font-weight:600;transform:none}
+#padLayout:before{content:"";margin-right:.2em;width:1px;height:1.05em;background:#ffffff50}
+#padLayout .icon{width:1.25em;height:1.25em}
+#inputInfo #padLayout:disabled{color:#d7dadd;cursor:auto}
+#padLayout:disabled svg{display:none}
+#wheelKeys{gap:1.6em;flex-wrap:wrap}
+#wheelKeys output{font:600 1.2em/1 Grid,sans-serif;color:#ffffffb0;margin-left:.55em;min-width:2.8em}
+#wheelKeys output.active{color:var(--green)}
+#wheelKeys #wheelBrake.active{color:#ff796e}
+#padKeys #padLt:not(.stick),#padKeys #padRt:not(.stick){box-shadow:none;font-weight:600;border-radius:.55em .55em .2em .2em}
+@media(max-width:950px){
+ .right{gap:2px}
+ #modes{margin-right:.4em}
+ #modes button{padding:0 .78em;font-size:12px;min-height:34px}
+ .right button:is(#sound,#fs){padding:0 .65em}
+ .right b{display:none}
+}
+@media(max-width:760px){
+ .tag .line,.tag span,.tag .icon,.tag .stripes{display:none}
+ .tag{font-size:12px;white-space:nowrap}
+ #modes{gap:2px;margin-right:0}
+ #modes button{padding:0 .55em;gap:5px}
+ .right button:is(#sound,#fs){padding:0 9px}
+ #wheelKeys{gap:1em}
+}
+@media(max-width:610px){
+ #menu>header .tag{display:none}
+ #menu>header .right{width:100%;justify-content:flex-end}
+ #modes{margin-right:auto}
+ #inputInfo{top:calc(100% + 4px)}
+ #padKeys{max-width:100%;gap:.7em .55em}
+ #wheelKeys{max-width:100%;gap:.75em}
+}
+@media(max-width:400px){
+ #modes button{padding:0 .54em;font-size:11px;gap:.3em}
+ #modes button .icon{width:1.3em}
+ .right button:is(#sound,#fs){padding:0 6px}
+ #inputInfo{padding:1px 7px;gap:4px}
+ #padStatus,#wheelStatus,#inputInfo #padLayout{font-size:11px}
+ #padKeys{font-size:10px;gap:.62em .2em}
+ #wheelKeys{font-size:10.5px;gap:.75em}
+}
+@media(max-width:355px){
+ #modes button .icon,#modes #padBtn .icon{display:none}
+ #modes button{padding:0 .8em}
+}
+@media(max-height:460px) and (min-aspect-ratio:107/100){
+ #modes{padding:2px}
+ #modes button{min-height:30px;height:30px;font-size:11px}
+ #inputInfo{top:100%;min-height:26px}
+ #padStatus,#wheelStatus,#inputInfo #padLayout{font-size:10.5px;min-height:23px}
+ #padKeys{gap:.6em 1em}
+}
+@media(max-height:370px) and (min-aspect-ratio:107/100){
+ #menu .right{gap:1px}
+ #inputInfo #padLayout{padding-left:2px}
+ #inputInfo{gap:3px}
+ #padStatus{display:none}
+ #wheelStatus{font-size:10px}
+ .keys div{min-height:18px}
+ #padKeys{gap:.55em}
+ .intro{bottom:0}
+}
+
 
 .preStatus{width:min(92vw,365px);letter-spacing:0} .preStatus span{font-size:14px} #launch b{margin-left:auto} #launch svg{display:none} </style>
 </head>
@@ -219,7 +391,16 @@ kbd+kbd{margin-left:-.37em}
  <header>
   <div class="tag"><i class="stripes"></i><span>顺德</span><div class="line"></div><svg class="icon"><use href="#sun"/></svg>日场练习</div>
   <div class="right">
-   <div id="padStatus" data-state="waiting" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 32 24"><use href="#controller"/></svg><span>按手柄任意键连接</span></div>
+   <div id="modes" role="group" aria-label="驾驶设备">
+    <button id="kbBtn" aria-label="键鼠" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5.5 9h.1m4.2 0h.1m4.2 0h.1m4.2 0h.1M5.5 12h.1m4.2 0h.1m4.2 0h.1m4.2 0h.1M8 15.5h8"/></svg>键鼠</button>
+    <button id="padBtn" aria-label="手柄" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 32 24"><use href="#controller"/></svg>手柄</button>
+    <button id="wSetup" aria-label="方向盘与踏板设置" aria-pressed="false" aria-haspopup="dialog" aria-controls="wPanel" title="方向盘与踏板校准"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9.5"/><path d="M3 10.2h5l2.2-1.5h3.6l2.2 1.5h5M3 12l6 2 2 7m10-9-6 2-2 7"/><circle cx="12" cy="12" r="1.3"/></svg><span id="wLabel">方向盘</span><i></i></button>
+   </div>
+   <div id="inputInfo" hidden>
+    <div id="padStatus" data-state="waiting" role="status"><i></i><span>按任意手柄键连接</span></div>
+    <button id="padLayout" type="button" title="切换手柄布局"><span>右摇杆转向</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button>
+    <div id="wheelStatus" role="status" hidden></div>
+   </div>
    <button id="sound" title="开关声音 · M" aria-label="开关声音" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg><b>M</b></button>
    <button id="fs" title="切换全屏 · F" aria-label="切换全屏"><svg class="icon"><use href="#fullscreen"/></svg><b>F</b></button>
   </div>
@@ -245,14 +426,17 @@ kbd+kbd{margin-left:-.37em}
   <div class="first"><span>飞驰圈</span><i>越过起终点线开始计时</i><i>十字键左右切换方向</i></div>
  </section>
  <footer>
-  <div class="keys" id="connectKeys">
-   <div><kbd class="stick">L</kbd>左右转向</div><div><kbd class="stick">R</kbd>上推给油</div><div><kbd class="stick">R</kbd>下拉刹车</div>
+  <div class="keys" id="wheelKeys" hidden>
+   <div>转向<output id="wheelSteer">0%</output></div>
+   <div>油门<output id="wheelGas">0%</output></div>
+   <div>刹车<output id="wheelBrake">0%</output></div>
+   <div><kbd>R</kbd>复位</div><div><kbd>C</kbd>视角</div><div><kbd>Esc</kbd>暂停</div>
   </div>
   <div class="keys" id="kbKeys"><div><kbd>W</kbd>油门</div><div><kbd>鼠标左键</kbd>重刹</div><div><kbd>A</kbd><kbd>D</kbd>转向</div><div><kbd>R</kbd>复位</div><div><kbd>C</kbd><span id="viewName">头盔视角</span></div><div><kbd>Esc</kbd>暂停</div></div>
   <div class="keys" id="padKeys" hidden>
-   <div><kbd class="stick">L</kbd><span>↔ 转向</span><output id="padSteer">0%</output></div>
-   <div><kbd class="stick">R</kbd><span>↑ <i id="padRT">/ RT</i> 油门</span><output id="padGas">0%</output></div>
-   <div><kbd class="stick">R</kbd><span>↓ 刹车</span><output id="padBrake">0%</output></div>
+   <div><kbd class="stick" id="padStick">R</kbd><span>↔ 转向</span><output id="padSteer">0%</output></div>
+   <div><kbd id="padRt">R2</kbd><span id="padGasText">油门</span><output id="padGas">0%</output></div>
+   <div><kbd id="padLt">L2</kbd><span id="padBrakeText">刹车</span><output id="padBrake">0%</output></div>
    <div><kbd id="padY">Y</kbd><span id="padYHelp">复位</span></div>
    <div><kbd id="padX">X</kbd>视角</div>
    <div><kbd id="padMenu">START</kbd><span id="padMenuHelp">暂停</span></div>
@@ -267,19 +451,68 @@ kbd+kbd{margin-left:-.37em}
  <div id="state"></div>
 </div>
 <div id="message"></div>
+<dialog id="wPanel" aria-labelledby="wTitle">
+ <div class="wTop"><span class="stripes"></span><h2 id="wTitle">方向盘与踏板</h2><span class="wCode">KR2 / 41</span>
+  <button id="wClose" aria-label="关闭设置" title="关闭设置 · Esc"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+ </div>
+ <div class="wContent">
+  <div class="wDev">
+   <div id="wFound"></div>
+   <button class="wLink" id="wUSB" title="仅在浏览器没有识别到方向盘或踏板时使用"><svg class="icon" viewBox="0 0 24 24"><path d="M9 7V3m6 4V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4"/></svg>连接 USB</button>
+  </div>
+  <div class="wGrid">
+   <div class="wScope">
+    <div class="wDisplay"><span>转向</span><output id="wAngle">0%</output></div>
+    <svg class="wDash" viewBox="0 0 246 158" aria-label="实时方向盘位置">
+     <path d="M29 101a94 94 0 0 1 188 0" fill="none" stroke="#455054" stroke-width="4" stroke-dasharray="2 6.2"/>
+     <path d="M32 100a91 91 0 0 1 182 0" fill="none" stroke="#566269" stroke-width="1"/>
+     <path id="wArc" d="M123 10" fill="none" stroke="#d0ff40" stroke-width="4"/>
+     <path d="M123 4v11" stroke="#d0ff40" stroke-width="2"/>
+     <g fill="#afbbbf" font-family="Grid,sans-serif" font-size="15"><text x="24" y="122">L</text><text x="215" y="122">R</text></g>
+     <g transform="translate(123 90)"><g id="wRotor">
+      <path d="M-36 -52C-9 -60 9 -60 36 -52C64 -45 74 -1 58 26Q48 43 32 52Q0 65 -32 52Q-48 43 -58 26C-74 -1 -64 -45 -36 -52Z" fill="none" stroke="#b6c3c8" stroke-width="12"/>
+      <path d="M-61 -25Q-76 5 -58 28M61 -25Q76 5 58 28" stroke="#708187" stroke-linecap="round" stroke-width="14" fill="none"/>
+      <path d="M-63 -13L-27 -7L-17 -22H17L27 -7L63 -13L63 -2L25 9L6 53H-6L-25 9L-63 -2Z" fill="#334449" stroke="#8c999b" stroke-width="2"/>
+      <path d="M-7 -58H7" stroke="#d0ff40" stroke-width="13"/>
+      <g fill="#d0ff40"><circle cx="-47" cy="-5" r="3"/><circle cx="47" cy="-5" r="3"/></g>
+      <rect x="-23" y="-15" width="46" height="28" rx="4" fill="#0d171b"/>
+      <text x="-.5" y="6" text-anchor="middle" font-family="Grid,sans-serif" font-style="italic" font-weight="800" font-size="21" fill="#d0ff40">41</text>
+     </g></g>
+    </svg>
+    <div class="wLevel"><span>油门</span><div><i id="wGas"></i></div><output id="wGval">0%</output></div>
+    <div class="wLevel"><span>刹车</span><div><i id="wBrake"></i></div><output id="wBval">0%</output></div>
+   </div>
+   <div class="wDetails">
+    <div class="wPrompt">
+     <div class="wStep"><b id="wStep">输入设置</b><span id="wPhase"></span></div>
+     <p id="wGuide"></p>
+     <div id="wLive"></div>
+    </div>
+    <div class="wConfig"><div class="wRow wLegend"><span>功能</span><span>输入轴</span><span>死区</span><span>反向</span></div><div id="wRows"></div></div>
+   </div>
+  </div>
+  <p id="wHint" role="status"></p>
+  <footer class="wActions"><button id="wOff">仅用键鼠</button><button id="wEdit">重新校准</button><button id="wGo">开始校准</button></footer>
+ </div>
+</dialog>
+
 <script>
 (() => {
-  const file = 'assets/d071572e2771f8e7b5fc.js';
+  const file = 'assets/a76c72e2335949b39bb3.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
-  function start(secondTry) {
+  if (window.isSecureContext && navigator.serviceWorker) {
+    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).catch(()=>{});
+  }
+  function start(attempt) {
     const script = document.createElement('script');
-    script.src = secondTry ? file + '?retry=1' : file;
+    script.integrity = 'sha256-p2xy4jNZSbObs9qnKKM7pdL3d66SBqwSP7WvvNTVzGY=';
+    script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
-      if (!secondTry) {
+      if (attempt < 3) {
         status.textContent = '连接中断，正在重试';
-        setTimeout(() => start(true), 800);
+        setTimeout(() => start(attempt+1), 700 * 2**attempt);
         return;
       }
       status.textContent = '暂时无法连接，请重新加载';
@@ -288,7 +521,7 @@ kbd+kbd{margin-left:-.37em}
     };
     document.body.appendChild(script);
   }
-  start(false);
+  start(0);
 })();
 </script>
 </body></html>
