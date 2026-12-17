@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "P1 国际赛车场 · KR41",
+  "short_name": "P1 卡丁车",
+  "description": "顺德 P1 日场自由练习。支持正反跑与离线赛道库。",
+  "start_url": "./?from=home",
+  "scope": "./",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "background_color": "#090e10",
+  "theme_color": "#0b1111",
+  "icons": [
+    {
+      "src": "pwa/p1-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa/p1-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
