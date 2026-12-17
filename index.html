@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1111">
 <meta name="page-type" content="software"><meta name="site-kind" content="gaming">
 <title>P1 国际赛车场 · 顺德自由练习</title>
-<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。W 加速，鼠标左键重刹，A/D 转向，Esc 暂停。">
+<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。左摇杆转向，右摇杆上推给油、下拉制动，也支持键盘和鼠标。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230f1615'/%3E%3Cpath fill='%23d8ff3d' d='M8 9h19l-2 11-3 3H11l-1 8H4L7 17h12l1-3H7zm21 0h6l-4 22h-6z'/%3E%3C/svg%3E">
 <style>@font-face{font-family:Grid;src:url("assets/215a93c696f442034a46.woff2") format('woff2');font-style:normal;font-display:swap;font-weight:600}
 @font-face{font-family:Grid;src:url("assets/59b48100622b2dea5b10.woff2") format('woff2');font-style:italic;font-display:swap;font-weight:800}
@@ -138,6 +138,33 @@ kbd+kbd{margin-left:-.37em}
  #dash{--u:min(.61px,calc((100vw - 2*var(--pad) - 9px)/506))}
 }
 
+/* Controller status and live travel use the existing menu's header and footer. */
+#padStatus{display:flex;align-items:center;gap:.64em;padding-right:1.35em;margin-right:.55em;border-right:1px solid #ffffff45;font-size:clamp(12px,1vw,23px);font-weight:550;color:#f0f3f7e6;white-space:nowrap}
+#padStatus .icon{width:1.85em;height:1.45em;stroke-width:1.85}
+#padStatus[data-state=ready] .icon{color:var(--green)}
+#padStatus:is([data-state=center],[data-state=unmapped],[data-state=lost]){color:#ffcc69}
+#padKeys{gap:clamp(10px,1.5vw,32px);row-gap:.85em;flex-wrap:wrap;padding-right:1em}
+#padKeys i{font-style:normal}
+#padKeys .stick,#padKeys #padX,#padKeys #padY{border-radius:50%;border:1.5px solid currentColor;box-shadow:none;margin-right:.45em;min-width:1.58em;height:1.58em;font-weight:600}
+#padKeys .stick{background:#f7fafb;color:#111a1e;border-color:#f7fafb}
+#padKeys output{display:inline-block;font:600 1.23em/1 Grid,sans-serif;text-align:right;min-width:2.45em;font-variant-numeric:tabular-nums;margin-left:.13em;color:#f8fafdb5}
+#padKeys #padSteer{min-width:3.13em}
+#padKeys output.active{color:var(--green)}
+#padKeys #padBrake.active{color:#ff796e}
+#padKeys #padY{color:#ffd56b}#padKeys #padX{color:#94d4ff}
+@media (max-width:1040px){#padKeys{padding:0;gap:1.12em;row-gap:.7em}#padKeys:not([hidden])+.profile{display:none}}
+@media (max-width:800px){#padKeys{display:grid;grid-template-columns:repeat(3,max-content);column-gap:3vw;row-gap:.76em}#padStatus{padding-right:.7em;margin-right:0;font-size:12px}}
+@media (max-width:650px){#padStatus{font-size:11px;border:none;padding:0}#padStatus .icon{display:none}#padKeys{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));font-size:11px;column-gap:6px}#padKeys div{justify-content:start}#padKeys #padRT{display:none}#padKeys output{font-size:1.12em}}
+@media (max-width:515px){#padStatus{position:absolute;right:var(--edge);top:calc(var(--d) + 46px)}#padStatus .icon{display:block}#padKeys{grid-template-columns:repeat(3,max-content);justify-content:space-between;font-size:clamp(10px,2.65vw,12px)}}
+@media (max-height:430px) and (min-width:630px){#padKeys{font-size:10.5px;display:flex;flex-wrap:wrap;gap:1em}#padStatus{font-size:10.5px}}
+
+#menu:is([data-pad=ps],[data-pad=standard]) #launch .icon{display:none}
+#menu:is([data-pad=ps],[data-pad=standard]) #launch b{font:700 .94em/1 Grid,sans-serif;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0;margin-left:auto;border:1.5px solid #232c1ccc;color:#20280e;border-radius:50%;width:1.48em;height:1.48em}
+#menu[data-pad=ps] #launch b,#menu[data-pad=ps] #extra b,#menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-family:Arial,sans-serif;font-weight:600}
+#menu[data-pad=ps] #launch b{font-size:1.08em}
+#menu[data-pad=ps] #padX,#menu[data-pad=ps] #padY{font-size:1.05em}
+@media (max-width:360px) {#padKeys output{font-size:1em}#padKeys .stick{margin-right:.25em}#padKeys{column-gap:3px}}
+
 .preStatus{width:min(92vw,365px);letter-spacing:0} .preStatus span{font-size:14px} #launch b{margin-left:auto} #launch svg{display:none} </style>
 </head>
 <body data-view="load">
@@ -158,6 +185,10 @@ kbd+kbd{margin-left:-.37em}
   <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15.6 8.1a5.5 5.5 0 0 1 0 7.8m2.9-10.8a9.8 9.8 0 0 1 0 13.8"/><path id="xmark" d="M16 9l6 6m0-6l-6 6"/></symbol>
   <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></symbol>
+  <symbol id="controller" viewBox="0 0 32 24">
+   <path d="M11 5h10c5-3 7 1 8 6l1.2 6.2C32 23 26.5 23 23 18.4L21.2 16H10.8L9 18.4C5.5 23 0 23 1.8 17.2L3 11C4 6 6 2 11 5Z"/>
+   <path d="M6 10.3h6m-3-3v6"/><circle cx="21" cy="11.8" r=".9"/><circle cx="24.2" cy="8.7" r=".9"/>
+  </symbol>
   <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
  </defs>
 </svg>
@@ -165,6 +196,7 @@ kbd+kbd{margin-left:-.37em}
  <header>
   <div class="tag"><i class="stripes"></i><span>顺德</span><div class="line"></div><svg class="icon"><use href="#sun"/></svg>日场练习</div>
   <div class="right">
+   <div id="padStatus" data-state="waiting" role="status"><svg class="icon" aria-hidden="true" viewBox="0 0 32 24"><use href="#controller"/></svg><span>按手柄任意键连接</span></div>
    <button id="sound" title="开关声音 · M" aria-label="开关声音" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg><b>M</b></button>
    <button id="fs" title="切换全屏 · F" aria-label="切换全屏"><svg class="icon"><use href="#fullscreen"/></svg><b>F</b></button>
   </div>
@@ -186,7 +218,15 @@ kbd+kbd{margin-left:-.37em}
   <div class="first"><span>飞驰圈</span>越过起终点线开始计时</div>
  </section>
  <footer>
-  <div class="keys"><div><kbd>W</kbd>油门</div><div><kbd>鼠标左键</kbd>重刹</div><div><kbd>A</kbd><kbd>D</kbd>转向</div><div><kbd>R</kbd>复位</div><div><kbd>C</kbd><span id="viewName">头盔视角</span></div><div><kbd>Esc</kbd>暂停</div></div>
+  <div class="keys" id="kbKeys"><div><kbd>W</kbd>油门</div><div><kbd>鼠标左键</kbd>重刹</div><div><kbd>A</kbd><kbd>D</kbd>转向</div><div><kbd>R</kbd>复位</div><div><kbd>C</kbd><span id="viewName">头盔视角</span></div><div><kbd>Esc</kbd>暂停</div></div>
+  <div class="keys" id="padKeys" hidden>
+   <div><kbd class="stick">L</kbd><span>↔ 转向</span><output id="padSteer">0%</output></div>
+   <div><kbd class="stick">R</kbd><span>↑ <i id="padRT">/ RT</i> 油门</span><output id="padGas">0%</output></div>
+   <div><kbd class="stick">R</kbd><span>↓ 刹车</span><output id="padBrake">0%</output></div>
+   <div><kbd id="padY">Y</kbd><span id="padYHelp">复位</span></div>
+   <div><kbd id="padX">X</kbd>视角</div>
+   <div><kbd id="padMenu">START</kbd><span id="padMenuHelp">暂停</span></div>
+  </div>
   <div class="profile"><canvas id="route" width="256" height="122" aria-label="赛道平面图"></canvas><div><span>全长约 <b>849</b> m</span><span><b>18</b> 个弯</span></div></div>
  </footer>
 </main>
@@ -199,7 +239,7 @@ kbd+kbd{margin-left:-.37em}
 <div id="message"></div>
 <script>
 (() => {
-  const file = 'assets/4802bfe126f98e390a40.js';
+  const file = 'assets/8ae9c36ba43c91291e98.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(secondTry) {
