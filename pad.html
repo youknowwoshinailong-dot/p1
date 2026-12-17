@@ -1095,12 +1095,12 @@ body[data-view=pause] #menu #activityNav #driveSetup{display:none}
 
 <script>
 (() => {
-  const file = 'assets/25480f995bd65399f29d.js';
+  const file = 'assets/eb8218c3a865b2bc54dc.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-JUgPmVvWU5nynRMvpodUQ7Cp73GafAN8sclJQhiPz/g=';
+    script.integrity = 'sha256-64IYw6hlsrxU3EPf361MW4Jz2LurmpPuv3YYb7j6FiY=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
