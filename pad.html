@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b1111">
 <meta name="page-type" content="software"><meta name="site-kind" content="gaming">
 <title>P1 国际赛车场 · 顺德自由练习</title>
-<meta name="description" content="驾驶 41 号 KR2 卡丁车，挑战顺德 P1 日场的 18 个弯。键鼠、手柄与方向盘踏板共用一个日场赛道，支持正反跑。右摇杆转向，L2 刹车，R2 给油。">
+<meta name="description" content="驾驶 KR2 + Rotax 或 OTK 401 T + IAME X30，挑战顺德 P1 日场的 18 个弯。支持键鼠、手柄、方向盘和手机控制器，正反跑均可开启跟线辅助。右摇杆转向，L2 刹车，R2 给油。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230f1615'/%3E%3Cpath fill='%23d8ff3d' d='M8 9h19l-2 11-3 3H11l-1 8H4L7 17h12l1-3H7zm21 0h6l-4 22h-6z'/%3E%3C/svg%3E">
 <style>@font-face{font-family:Grid;src:url("assets/215a93c696f442034a46.woff2") format('woff2');font-style:normal;font-display:swap;font-weight:600}
 @font-face{font-family:Grid;src:url("assets/59b48100622b2dea5b10.woff2") format('woff2');font-style:italic;font-display:swap;font-weight:800}
@@ -507,7 +507,7 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
  [data-touch=on] #menu #modes button{padding:0 .65em}
 }
 
-/* Local practice rooms. Keep all controls inside the native modal. */
+/* Multiplayer rooms. Keep all controls inside the native modal. */
 #rooms{
  --gap:clamp(15px,3.5vw,26px);padding:0;max-width:none;width:min(548px,96vw);
  max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
@@ -517,7 +517,7 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
 }
 #rooms::backdrop{background:#040c10c9;backdrop-filter:blur(5px)}
 #rooms .r-wrap{padding:0 var(--gap) calc(.91*var(--gap))}
-#rooms :where(.r-top,.r-title,.r-track,.r-driver,.r-pair,.r-bottom,.r-line){display:flex;align-items:center;gap:12px}
+#rooms :where(.r-top,.r-title,.r-track,.r-driver,.r-bottom){display:flex;align-items:center;gap:12px}
 #rooms .r-top{height:72px;justify-content:space-between}
 #rooms .r-title{color:var(--green)}
 #rooms h3{display:block;margin:0;font-size:1.42em;color:#f6fbfe;letter-spacing:.03em}
@@ -528,29 +528,16 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
 #r-network::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#809198}
 #rooms[data-step=ready] #r-network{color:var(--green)}
 #rooms[data-step=ready] #r-network::before{background:var(--green)}
-#rooms[data-step=answer] #r-network::before,#rooms[data-step=dial] #r-network::before{background:#ffc575}
 #rooms p{color:#c9d6db;margin:0 0 1.2em;line-height:1.76}
 #rooms button{flex:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 1.12em;border:1px solid #546970;border-radius:4px;color:#f3fafc;font-weight:650;line-height:1.2;background:#1c2c34;white-space:nowrap}
 #rooms button:hover{background:#2d424a;border-color:#6b858f;transform:none}
-#rooms .r-pair button{flex:1}
 #rooms button[data-act=close]{background:transparent;min-width:44px;border:0;margin-right:-10px;padding:0}
 #rooms button[data-act=close]:hover{background:#ffffff15}
 #rooms button.r-go{color:#111b09;background:var(--green);border-color:var(--green);font-weight:750}
 #rooms button.r-go:hover{background:#ddff71}
 #rooms button:disabled{cursor:default;opacity:.45;transform:none}
-#rooms button:focus-visible,#rooms textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#rooms button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 #rooms .r-bottom{justify-content:space-between;margin-top:1.1em}
-#rooms .r-line{gap:8px}
-#rooms .r-line button{min-width:7.2em;font-size:.92em}
-#rooms label{display:block;margin-bottom:6px;font-weight:650;font-size:.95em}
-#rooms textarea{
- display:block;flex:1;min-width:0;height:48px;padding:5px 9px;resize:none;border:1px solid #53656c;border-radius:4px;
- background:#081217;scrollbar-width:thin;color:#eef8fb;font:500 16px/18px Consolas,monospace;
- touch-action:auto;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;
-}
-#rooms textarea[readonly]{font-size:13px;color:#adc5cf}
-#rooms textarea::placeholder{color:#91a0a7}
-#r-send:not([hidden])+#r-receive{margin-top:1.1em}
 #rooms #r-note{margin:.95em 0 0;font-size:.93em;color:var(--green);line-height:1.5}
 #rooms #r-note:empty{display:none}
 #rooms #r-note[data-alert="1"]{color:#ffca75}
@@ -571,7 +558,6 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
 #dash .r-rival{transform:translate(-50%,-100%);padding:.21em .62em;font-size:clamp(10px,calc(12*var(--u)),18px);white-space:pre;background:#081015d9;border-bottom:2px solid #59d8ff;font-weight:700}
 @media(max-width:410px){
  #rooms .r-top{height:59px}
- #rooms .r-line button{min-width:5.55em;padding:0 9px}
  #rooms .r-track{gap:.6em;padding:11px 0}
  #rooms .r-driver{padding:5px 9px;gap:7px}
  #rooms .r-driver small{flex-direction:column;align-items:flex-end;font-size:.85em}
@@ -580,15 +566,112 @@ body[data-touch=on][data-view=race],body[data-touch=on][data-view=race] :is(#roa
  #rooms{--gap:16px;font-size:13px;max-height:97dvh}
  #rooms .r-top{height:43px}
  #rooms .r-track{padding:6px 0}
- #rooms .r-bottom,#r-send:not([hidden])+#r-receive{margin-top:9px}
+ #rooms .r-bottom{margin-top:9px}
  #rooms .r-wrap{padding-bottom:10px}
  #rooms label{margin-bottom:3px}
- #rooms .r-line textarea{height:41px;line-height:16px;padding-block:4px}
  #rooms #r-note,#rooms #r-ready p{margin:.48em 0 0}
  #rooms #r-help{padding-top:.6em}
  #rooms .r-driver{min-height:38px}
  #rooms h3{font-size:1.3em}
  #rooms button{min-height:38px}
+}
+
+#rooms{width:min(596px,96vw)}
+#r-grid .r-driver b{color:#161922;background:#ffd131;display:grid;place-content:center;width:1.45em;height:1.35em;border-radius:4px;flex:none}
+#r-grid .r-driver{min-height:43px;margin:4px 0}
+#r-grid .r-driver small{font-size:.87em}
+#rooms #r-ready .r-bottom{flex-wrap:wrap;gap:8px}
+#rooms #r-ready .r-go{margin-left:auto}
+#dash .r-dot{--peer-radius:clamp(6px,calc(var(--u)*7),11px);color:#081c25;font:800 calc(1.58*var(--peer-radius))/calc(2*var(--peer-radius)) Grid,sans-serif;text-align:center}
+@media(max-width:410px){
+ #rooms #r-ready button{padding-inline:9px}
+ #r-grid .r-driver{gap:6px}
+ #rooms #r-ready .r-bottom{gap:4px}
+}
+/* Leave the grid visible next to its controls. */
+body[data-lineup] #menu{visibility:hidden}
+#rooms[data-step=ready]{
+ --gap:clamp(12px,1.5vw,22px);width:clamp(370px,38vw,530px);max-width:96vw;
+ font-size:clamp(12px,1vw,15px);margin:auto auto auto 1.6vw;
+ max-height:95dvh;background:#101b22f7;box-shadow:0 10px 40px #0006
+}
+#rooms[data-step=ready]::backdrop{background:linear-gradient(90deg,#07101777,transparent 70%);backdrop-filter:none}
+#rooms[data-step=ready] .r-top{height:50px}
+#rooms[data-step=ready] .r-track{padding:9px 0}
+#rooms[data-step=ready] button{min-height:36px;padding:0 .85em}
+#rooms[data-step=ready] p{font-size:.9em;line-height:1.5;color:#a4b7c0;margin:.65em 0}
+#rooms .r-formats,#rooms .r-actions,#r-picks{display:flex;gap:5px}
+#rooms .r-formats{margin:0 0 .85em}
+#rooms .r-formats button,#rooms .r-actions button,#rooms #r-picks button{flex:1;padding:0 .3em}
+#rooms .r-formats button:disabled{opacity:.76}
+#rooms button[aria-pressed=true]{border-color:var(--green);background:#293b22;color:var(--green);opacity:1}
+#rooms #r-picks button[data-used=taken]{box-shadow:inset 0 -3px #a9c5d5}
+#rooms #r-picks button[data-used=conflict]{box-shadow:inset 0 -3px #ff9460;background:#522e22}
+#r-selection{margin-bottom:.75em}
+.r-slot-label{color:#c4d5df;font-size:.91em;margin-bottom:4px}
+#r-grid{display:flex;flex-direction:column;gap:3px}
+#rooms #r-grid .r-driver{min-height:34px;padding:4px 9px;margin:0;gap:8px;border-color:var(--seat)}
+#rooms #r-grid .r-driver b{background:var(--seat);font-size:1.28em}
+#rooms #r-grid .r-driver[data-conflict="1"]{background:#41271e}
+#rooms #r-grid .r-driver small{line-height:1.32;gap:0 .7em}
+#rooms #r-reason{padding:7px 0;color:#c6d8df;line-height:1.5}
+#rooms #r-reason[data-alert="1"]{color:#ffb980}
+#rooms #r-ready .r-bottom{margin-top:8px}
+#r-bar,#r-lights{display:none;position:absolute;left:50%;transform:translateX(-50%);font-weight:700;z-index:3;color:#f3f8fa}
+[data-view=race] #r-bar{display:flex;align-items:center;gap:.8em;top:1.4vh;background:#07131de6;border-radius:6px;padding:4px 9px 4px 5px;font-size:clamp(12px,1.02vw,17px);font-variant-numeric:tabular-nums}
+#r-bar button{border:1px solid #647784;background:#243746;color:#fff;min-height:32px;border-radius:4px;padding:0 .75em}
+#r-bar #r-fastReady{background:var(--green);color:#10220d}
+#r-place{color:var(--seat)}
+[data-view=race] #r-lights{display:block;top:23%;font:italic 800 clamp(45px,7vw,106px)/1 Grid,sans-serif;text-shadow:0 2px 10px #000a;color:#fff;padding:.16em .5em;background:#9c2323e0;border-radius:10px}
+#r-lights[data-go="1"]{background:#21521be0;color:var(--green);font-size:clamp(24px,4vw,60px)}
+#r-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#r-tags .r-rival{position:absolute;top:0;left:0;display:grid;place-items:center;width:1.58em;height:1.42em;
+ font:italic 800 clamp(14px,1.32vw,23px)/1 Grid,sans-serif;color:#05151b;opacity:.77;
+ background:var(--seat);border:1px solid #081219;border-radius:4px;box-shadow:0 2px 5px #0006}
+#r-tags .r-rival[data-edge="1"]{font-size:clamp(12px,1vw,18px);opacity:.66}
+#r-tags .r-rival[data-edge="1"]::after{position:absolute;content:"";border-left:.44em solid var(--seat);border-block:.32em solid transparent;transform:rotate(var(--angle)) translateX(1.13em)}
+#dash .r-dot{background:var(--seat);opacity:.94}
+#dash .r-dot[data-self="1"],#r-tags .r-rival[data-self="1"]{outline:2px solid white;z-index:1}
+@media(max-height:720px){
+ #rooms[data-step=ready] .r-top{height:39px}
+ #rooms[data-step=ready] button{min-height:32px}
+ #rooms #r-grid .r-driver{min-height:30px;padding-block:2px}
+ #rooms[data-step=ready] .r-track{padding:5px 0}
+}
+@media(max-width:759px) and (orientation:portrait){
+ #rooms[data-step=ready]{width:96vw;margin:auto auto 1.4vh;max-height:59dvh}
+ #rooms[data-step=ready]::backdrop{background:linear-gradient(0deg,#07101777,transparent 75%)}
+}
+@media(max-width:840px){
+ [data-view=race] #r-bar{top:17vh;font-size:11px;gap:6px}
+}
+
+#rooms .pinBox{display:flex;align-items:stretch;gap:8px;margin:0 0 12px}
+#rooms [hidden]{display:none!important}
+#rooms .pinBox input{display:block;flex:1 1 0;min-width:0;border:1px solid #526670;border-radius:4px;padding:9px 12px;
+ color:#f8fbfd;background:#09151d;font:650 18px/1.2 Consolas,monospace;letter-spacing:2px;user-select:text}
+#rooms .pinBox input::placeholder{font:500 14px/1.3 "Microsoft YaHei UI",sans-serif;letter-spacing:0;color:#aabec8}
+#rooms .pinBox input:focus{outline:2px solid var(--green);outline-offset:1px}
+#rooms #roomDigits{font-size:clamp(16px,2vw,22px);letter-spacing:.12em;color:var(--green)}
+#rooms #pinCopy{background:#2b3e39;border-color:#84a442;color:#dcffa2}
+#rooms #pinJoin{min-width:90px}
+#rooms #r-create{width:100%}
+#rooms #pinLine{margin:4px 0 10px}
+#rooms #r-grid .r-driver small{row-gap:2px}
+#rooms .r-driver small>span:first-child{font-variant-numeric:tabular-nums}
+@media(max-width:510px){
+ #rooms #roomDigits{font-size:15px;letter-spacing:.06em;padding-inline:6px}
+ #rooms #pinCopy,#rooms #pinJoin{min-width:0;padding-inline:9px}
+ #rooms #r-grid .r-driver small{font-size:11px}
+}
+
+#rooms #pinLine[hidden]{display:none}
+#rooms .pinBox input{font-variant-numeric:tabular-nums;-webkit-user-select:text}
+#rooms #roomDigits{cursor:text}
+@media(max-width:400px){
+ #rooms #pin,#rooms #roomDigits{font-size:16px;letter-spacing:.03em;padding-inline:6px}
+ #rooms #pinJoin,#rooms #pinCopy{min-width:0;padding-inline:7px}
+ #rooms #pin::placeholder{font-size:13px}
 }
 
 /* Driver Workshop. Every rule is scoped so the driving HUD and setup panels keep their layout. */
@@ -955,6 +1038,144 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
 @media(max-aspect-ratio:107/100){
  [data-touch=on] #touchDrive #reset{right:var(--tr);top:calc(var(--tt) + 133 * var(--tu) + var(--tool) + 7px)}
 }
+.lineOption{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:.5em;border-top:1px solid #ffffff23;padding:.95em 0 .05em;cursor:pointer}
+.lineName{display:flex;align-items:center;gap:.5em;font-weight:650}
+.lineName svg{width:1.27em;height:1.27em}
+#groundLine{grid-row:1/3;grid-column:2;appearance:none;margin:0;font:inherit;width:2.86em;height:1.57em;cursor:pointer;border-radius:2em;border:1px solid #ffffff52;background:#374449;display:flex;align-items:center;padding:0 .18em}
+#groundLine::before{content:"";display:block;border-radius:50%;width:1.08em;height:1.08em;background:#edf3ef}
+#groundLine:checked{background:var(--green);border-color:var(--green);justify-content:flex-end}
+#groundLine:checked::before{background:#132025}
+#groundLine:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#lineLegend{display:flex;gap:1.36em;color:#c8d5d7;font-size:.82em;line-height:1.3;padding-left:2.16em}
+#lineLegend span{display:flex;align-items:center;gap:.42em}
+#lineLegend span::before{content:"";display:block;width:.93em;height:.68em;background:#34ef99;clip-path:polygon(0 0,62% 0,100% 50%,62% 100%,0 100%,38% 50%)}
+#lineLegend span:nth-child(2)::before{background:#ffcc47}
+#lineLegend span:nth-child(3)::before{background:#ff534a}
+#lineLegend.speedScale{gap:.6em;align-items:center}
+#lineLegend.speedScale i{width:8em;height:.56em;border-radius:1em;background:linear-gradient(90deg,#ff2117,#ffdb14,#0af24d)}
+.lineOption:has(:disabled){cursor:default;opacity:.66}
+@media(max-height:710px){#driving form{gap:.6em;padding:.78em 1.1em}.lineOption{padding-top:.62em;row-gap:.25em}#guideControls{gap:.5em}}
+@media(max-height:530px) and (min-aspect-ratio:107/100){#guideControls{grid-row:2/5}.lineOption{grid-column:2;grid-row:5/7}.driveResult{grid-column:1}#driving form:has(#guideControls[hidden]) .lineOption{grid-column:auto;grid-row:auto}}
+
+
+.kartLabel #gaOpen{display:inline-flex;align-items:center;gap:.46em;letter-spacing:.03em;padding:0;white-space:nowrap}
+#gaOpen em{font:650 max(.77em,12px)/1 "Microsoft YaHei UI",sans-serif;letter-spacing:0;display:flex;gap:.4em;align-items:center;background:#0a1315aa;padding:.53em .63em;border-radius:5px;border:1px solid #d0ff4070;color:var(--green);margin-left:.32em}
+#gaOpen em svg{width:1.18em;height:1.18em;stroke:currentColor;stroke-width:1.7;fill:none}
+#gaOpen:hover em{background:var(--green);color:#0d1111}
+[data-view=pause] #gaOpen em{display:none}
+[data-view=pause] #gaOpen{pointer-events:none}
+body:has(#garage[open]) #menu{visibility:hidden}
+#garage{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:white;overflow:hidden}
+#garage[open]{display:flex;align-items:stretch}
+#garage::backdrop{background:linear-gradient(90deg,#060f12d9,#08141920 57%,transparent)}
+.gaPanel{width:clamp(400px,36vw,620px);padding:clamp(20px,4vh,50px) clamp(24px,2.65vw,64px);margin:0;overflow:hidden;background:linear-gradient(146deg,#152124fa,#090f11fc 68%);color:#f3f6f7;scrollbar-width:thin;scrollbar-color:#758683 transparent;font:500 clamp(13px,1.06vw,19px)/1.52 "Microsoft YaHei UI",sans-serif;box-shadow:14px 0 48px #050b0d40;display:flex;flex-direction:column;gap:clamp(10px,1.66vh,30px)}
+.gaScroll{display:flex;flex-direction:column;gap:inherit;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#758683 transparent;padding:6px;margin:-6px}
+.gaScroll>*{flex:none}
+.gaHeading,.gaSpecs,.gaLegend,.gaCars,.gaValue{display:flex;align-items:center}
+.gaHeading,.gaSpecs,.gaValue{justify-content:space-between}
+.gaHeading h2{display:block;font:bold 1.66em/1.16 "Microsoft YaHei UI",sans-serif;margin:0;border-left:4px solid var(--green);padding-left:.54em}
+#gaClose{font:300 2.2em/1 Arial;color:#ced7d7;min-width:36px;min-height:36px}
+.gaCars{gap:.7em}.gaCars button{flex:1;display:flex;text-align:left;align-items:center;padding:.8em .8em;gap:.67em;color:#dee6e7;border:1px solid #516164;border-radius:7px;background:#24303370}
+.gaCars button[aria-pressed=true]{border-color:var(--green);background:#d0ff4014;color:var(--green)}
+.gaCars span{font:italic 800 1.43em/.98 Grid,Arial;white-space:nowrap}.gaCars small{display:block;font:600 .76em/1.14 Grid,sans-serif;color:#d2dddd;margin-top:.26em}
+.gaCars .plate{font-size:1.21em}.gaPanel p{margin:0}
+.gaEngine{font:italic 800 1.88em/1.12 Grid,sans-serif}
+.gaSpecs{border-block:1px solid #344144;padding:.64em 0 .71em}
+.gaSpecs span{display:block;font-size:.87em;color:#b5c0c2}
+.gaSpecs i{font-style:normal}.gaSpecs b{font:600 1.84em/1.1 Grid}
+.gaCurve{padding:.58em .81em .72em;background:#111b1d;border:1px solid #2b393b;border-radius:7px}
+.gaLegend{gap:1em}.gaLegend span{font:600 1.1em/1 Grid,sans-serif;color:var(--green)}
+.gaLegend span+span{color:#a6c2ea}
+.gaLegend span:before{content:'';margin-right:.35em;display:inline-block;vertical-align:middle;width:1.3em;border-top:2px solid currentColor}
+.gaLegend span+span:before{border-top-style:dashed}
+.gaLegend div{margin-left:auto;background:#060d0e;border-radius:5px}
+.gaLegend button{font-size:.92em;color:#a9b6b7;padding:.48em .67em;border-radius:4px}
+.gaLegend button[aria-pressed=true]{color:white;background:#37484a}
+#gaGraph{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none}
+.gaValue{font:600 1.19em/1 Grid,sans-serif;white-space:pre;color:#dde6e8}.gaValue output{color:white}
+.gaNote{line-height:1.58;color:#e3e9ea}.gaSource{font-size:.84em;color:#a0aeb2;line-height:1.58}
+#gaUse{margin-top:auto;flex:none;background:var(--green);color:#0a1313;font-size:1.14em;font-weight:700;min-height:2.91em;border-radius:6px}
+#gaOrbit{flex:1;user-select:none;cursor:grab;display:flex;align-items:end;justify-content:center;padding-bottom:4vh;touch-action:none}
+#gaOrbit:active{cursor:grabbing}
+#gaOrbit span{background:#0a1314ad;padding:.59em 1.25em;border-radius:30px;font-size:clamp(12px,1vw,16px);pointer-events:none}
+@media(max-height:775px) and (min-width:701px){.gaPanel{width:clamp(364px,33vw,440px);font-size:13px;padding:14px 22px;gap:10px}.gaCars button{padding:.57em .66em}.gaSpecs{padding:.49em 0}.gaEngine{font-size:1.5em}.gaPanel .gaSource{font-size:11px}}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+ #garage[open]{flex-direction:column-reverse}
+ .gaPanel{width:100%;height:64%;padding:14px max(17px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));font-size:13px;gap:11px}
+ #gaOrbit{padding:0;justify-content:end;align-items:start}#gaOrbit span{margin:9px}
+ .gaCars button{padding:.5em}.gaSpecs{padding:.4em 0}.gaHeading h2{font-size:1.4em}
+ #gaUse{min-height:39px}
+ .gaLegend{gap:.6em}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#garage[open]{flex-direction:row}.gaPanel{width:min(345px,56vw);height:100%;font-size:12px;padding:8px 15px;gap:8px}.gaCars button{padding:.5em}.gaNote{line-height:1.4}.gaLegend{gap:.45em}.gaEngine{font-size:1.42em}#gaOrbit{align-items:end;justify-content:center}#gaUse{min-height:35px}}
+
+#phonePanel{width:min(654px,94vw);max-width:none;max-height:94vh;margin:auto;padding:24px 28px 20px;background:linear-gradient(130deg,#17252d,#0a1117 74%);border:1px solid #4b585e;border-radius:12px;color:#f2f4f8;box-shadow:0 20px 90px #000b;font:500 14px/1.6 'Microsoft Yahei UI',sans-serif;text-align:left;overscroll-behavior:contain}
+#phonePanel::backdrop{background:#030914be;backdrop-filter:blur(7px)}
+#phonePanel [hidden],#phoneStatus[hidden]{display:none!important}
+#phonePanel header,#phonePanel footer,#phURL{display:flex;align-items:center;justify-content:space-between;gap:12px;position:static;padding:0;inset:auto;height:auto;background:none}
+#phonePanel .phWord{display:flex;align-items:center;gap:10px;color:#e7eaf0;font:800 italic 20px/1 Grid,sans-serif;letter-spacing:2px}
+#phonePanel .phWord span{color:#829199}
+#phonePanel .phWord i{width:21px;height:15px;background:repeating-linear-gradient(90deg,var(--green) 0px 5px,transparent 5px 8px);transform:skewX(-22deg)}
+#phonePanel button{background:#233039;color:#eef3f5;font:600 14px/1.2 'Microsoft Yahei UI',sans-serif;white-space:nowrap;border:1px solid #ffffff24;border-radius:6px;margin:0;min-height:39px;padding:9px 16px;cursor:pointer;letter-spacing:0}
+#phonePanel button:hover,#phonePanel button:focus-visible{background:#364d5b;transform:none}
+#phonePanel #phX{font:400 26px/1 sans-serif;padding:3px;width:38px;min-height:36px;background:transparent;border:none}
+#phonePanel #phX:hover{background:#ffffff15}
+#phonePanel #phDone{background:var(--green);color:#121912}
+#phJoin{display:grid;align-items:center;grid-template-columns:minmax(170px,218px) 1fr;gap:28px;margin:21px 0 24px}
+.phQR{aspect-ratio:1;background:white;border-radius:9px;padding:6px;overflow:hidden}
+#phCode{display:block;width:100%;height:100%;image-rendering:pixelated}
+#phJoin.expired .phQR{background:#33424a}
+#phJoin.expired .phQR::before{content:"配对已结束";position:absolute;padding:16px}
+#phonePanel h2,#phActive strong{font:700 26px/1.25 'Microsoft Yahei UI',sans-serif;margin:0;letter-spacing:.025em}
+#phonePanel p{line-height:1.6;color:#ced9de;margin:10px 0 12px;font-size:14px}
+#phNumeric{font:680 clamp(21px,4.5vw,38px)/1.2 Grid,monospace;letter-spacing:.05em;white-space:nowrap;color:var(--green);font-variant-numeric:tabular-nums}
+#phonePanel .phSmall{margin-top:7px;font-size:12px;color:#9caeb9}
+#phonePanel #phURL{background:#050c10a8;border-radius:6px;padding:8px 9px 8px 13px}
+#phURL span{font:13px/1.4 Consolas,monospace;color:#cad6dd;user-select:text;overflow-wrap:anywhere}
+#phonePanel #phCopy{min-height:30px;padding:6px 10px;font-size:12px}
+#phonePanel footer{margin-top:18px;border-top:1px solid #ffffff21;padding-top:16px}
+#phStatus{margin-right:auto;color:var(--green);font-size:13px}
+#phStatus[data-warn="1"]{color:#ffd593}
+#phActive{padding:25px 0 0}
+#phDelay{float:right;color:var(--green);line-height:2.25}
+#phMonitor{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+#phMonitor>div{font-size:13px;background:#0004;padding:12px;color:#b2bfc5;border-radius:4px}
+#phMonitor b{font:600 23px/1.4 Grid,'Microsoft Yahei UI',sans-serif;display:block;color:white}
+#phMonitor i{display:block;height:5px;margin-top:7px;background:linear-gradient(90deg,var(--c,var(--green)) var(--q,0%),#ffffff24 0)}
+#phMonitor div:last-child{--c:#ff755e}
+#phoneStatus{font:600 12px/1.3 'Microsoft Yahei UI',sans-serif;color:var(--green)}
+#modes #phoneSetup .icon{width:1.25em}
+@media(max-width:1100px){#modes button{padding-inline:.72em}}
+@media(max-width:850px){#modes button{font-size:12px;padding-inline:.55em}.tag .line,.tag .stripes{display:none}}
+@media(max-width:660px){#modes button{gap:4px;padding-inline:.45em}#menu>header .tag{display:none}}
+@media(max-width:505px){#modes button .icon,#modes #padBtn .icon{display:none}#modes button{font-size:11px}#phJoin{grid-template-columns:1fr;gap:10px;margin:6px 0 12px}.phQR{max-width:160px;justify-self:center}#phonePanel{padding:12px}#phNumeric{font-size:28px}}
+@media(max-height:535px) and (min-width:506px){#phonePanel{padding:10px 18px}#phJoin{grid-template-columns:165px 1fr;gap:16px;margin:5px 0 12px}#phonePanel h2{font-size:20px}#phonePanel p{margin:6px 0;font-size:12px}#phNumeric{font-size:27px}#phonePanel footer{margin-top:8px;padding-top:8px}#phonePanel .phSmall{margin-top:4px}}
+
+#dxSettings{color:#f7f9f6;background:#0d161bf0;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:10px;padding:0;max-width:none;width:min(94vw,34em);max-height:95dvh;font-size:clamp(14px,min(1.24vw,1.98svh),22px);overscroll-behavior:contain;box-shadow:0 20px 90px #0008;scrollbar-width:thin}
+#dxSettings::backdrop{background:#030808aa}
+#dxSettings form{display:grid;gap:1.12em;padding:1.3em 1.6em 1.55em}
+#dxSettings :is(header,footer){position:static;display:flex;align-items:center;justify-content:space-between}
+#dxSettings h2{font-size:1.45em;line-height:1;margin:0;font-weight:800;display:flex;align-items:center;gap:.24em}
+#dxSettings .stripes{font-size:.8em;margin-left:.15em}
+#dxSettings header b{color:var(--green);font-size:.84em;letter-spacing:.08em;margin:0 auto 0 1.2em;padding:.08em 0 .08em 1em;border-left:1px solid #ffffff47}
+#dxCancel{height:2.55em;width:2.55em;display:grid;place-items:center;border-radius:4px}
+#dxCancel svg{stroke:currentColor;width:1.65em;stroke-width:2;fill:none}
+#dxSettings fieldset{border:0;min-width:0;margin:0;padding:0}
+#dxSettings legend{font-size:.88em;color:#c3cfd1;letter-spacing:.035em;padding:0 0 .53em}
+#dxSettings fieldset div{display:flex;gap:.48em}
+#dxSettings fieldset button{flex:1;min-height:2.84em;background:#ffffff0b;border:1px solid #ffffff40;border-radius:4px;font-weight:700}
+#dxSettings fieldset [aria-pressed=true]{border-color:var(--green);color:var(--green);background:#d0ff4014}
+#dxSettings fieldset:disabled{opacity:.42}
+#dxSettings fieldset:disabled button{cursor:default;transform:none}
+#dxSettings :is(fieldset button:enabled,#dxCancel):hover{background:#ffffff22}
+#dxSettings button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#dxSettings section{background:#040a0e80;border-radius:5px;padding:.91em 1em;overflow-wrap:anywhere}
+#dxSummary{font-size:1em;color:var(--green);font-variant-numeric:tabular-nums}
+#dxSettings p,#dxSettings footer span{font-size:.84em;line-height:1.6;color:#b6c4c9}
+#dxSettings p{margin:.35em 0 0}
+#dxApply{color:#09100b;background:var(--green);border-radius:4px;min-height:3em;padding:0 1.7em;font-weight:800}
+@media(max-height:580px){#dxSettings form{gap:.72em;padding:.7em 1.25em 1em}#dxSettings fieldset button{min-height:2.4em}#dxSettings section{padding:.56em .8em}}
+@media(max-width:900px){#menu #activityNav:has(#dxSetup) button{padding:0 .54em}}
 
 .preStatus{width:min(92vw,365px);letter-spacing:0} .preStatus span{font-size:14px} #launch b{margin-left:auto} #launch svg{display:none} </style>
 </head>
@@ -963,7 +1184,7 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
 <div id="grade"></div>
 <div id="pre" class="cover">
  <div class="preLogo"><svg class="brand" viewBox="0 0 209 89"><use href="#p1"/></svg></div>
- <div class="progress"><i id="bar"></i></div><div class="preStatus"><span id="loadText">正在准备赛道</span><b id="percent">0%</b></div>
+ <div class="progress"><i id="bar"></i></div><div class="preStatus"><span id="loadText">正在准备赛道与行车线</span><b id="percent">0%</b></div>
  <button id="retry" hidden>重新加载</button> <button id="baseTrack" hidden>返回 P1</button>
 </div>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -991,10 +1212,12 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
     <button id="kbBtn" aria-label="键鼠" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5.5 9h.1m4.2 0h.1m4.2 0h.1m4.2 0h.1M5.5 12h.1m4.2 0h.1m4.2 0h.1m4.2 0h.1M8 15.5h8"/></svg>键鼠</button>
     <button id="padBtn" aria-label="手柄" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 32 24"><use href="#controller"/></svg>手柄</button>
     <button id="wSetup" aria-label="方向盘与踏板设置" aria-pressed="false" aria-haspopup="dialog" aria-controls="wPanel" title="方向盘与踏板校准"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9.5"/><path d="M3 10.2h5l2.2-1.5h3.6l2.2 1.5h5M3 12l6 2 2 7m10-9-6 2-2 7"/><circle cx="12" cy="12" r="1.3"/></svg><span id="wLabel">方向盘</span><i></i></button>
+    <button id="phoneSetup" aria-pressed="false" aria-haspopup="dialog" aria-controls="phonePanel" title="用手机控制赛车"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4M10 19h4"/></svg><span>手机</span><i></i></button>
    </div>
    <div id="inputInfo" hidden>
     <div id="padStatus" data-state="waiting" role="status"><i></i><span>按任意手柄键连接</span></div>
     <button id="padLayout" type="button" title="切换手柄布局"><span>右摇杆转向</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button>
+    <div id="phoneStatus" hidden></div>
     <div id="wheelStatus" role="status" hidden></div>
    </div>
    <button id="sound" title="开关声音 · M" aria-label="开关声音" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg><b>M</b></button>
@@ -1014,7 +1237,7 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
    <span>国际赛车场</span>
   </h1>
   <h2>已暂停</h2>
-  <div class="kartLabel"><b class="plate">41</b><span>KR2</span><i></i>ROTAX 125 SENIOR MAX</div>
+  <div class="kartLabel"><button type="button" id="gaOpen" aria-haspopup="dialog" title="选择赛车 · V 快速换车"><b id="gaNumber" class="plate">41</b><span id="gaModel">KR2</span><i></i><span id="gaMotor">ROTAX MAX EVO</span><em><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h15m-4-4 4 4-4 4M18 14H3m4-4-4 4 4 4"/></svg>换车</em></button></div>
   <div class="choice">
    <div id="direction" role="group" aria-label="行驶方向">
     <button id="forward" type="button" aria-label="正跑" aria-pressed="true" title="正跑 · 键盘或十字键左"><span>正跑</span><b>T01 → 18</b></button>
@@ -1054,6 +1277,31 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
  <div id="state"></div>
 </div>
 <div id="message"></div>
+<dialog id="garage" aria-labelledby="kartTitle">
+ <section class="gaPanel">
+  <div class="gaHeading"><h2 id="kartTitle">选择赛车</h2><button id="gaClose" aria-label="取消换车" title="取消 · Esc">×</button></div>
+  <div class="gaScroll">
+  <div class="gaCars" role="group" aria-label="赛车">
+   <button id="gaKR" data-car="kr"><b class="plate">41</b><span>KR2<small>Rotax MAX evo</small></span></button>
+   <button id="gaX30" data-car="x30"><b class="plate">30</b><span>OTK 401 T<small>IAME X30</small></span></button>
+  </div>
+  <p class="gaEngine" id="gaEngine"></p>
+  <div class="gaSpecs"><div><span>限转 <i>rpm</i></span><b id="gaLimit"></b></div><div><span>前齿 / 后齿</span><b id="gaRatio"></b></div><div><span>峰值功率 <i>kW</i></span><b id="gaPeak"></b></div></div>
+  <div class="gaCurve">
+   <div class="gaLegend"><span id="gaSelected"></span><span id="gaOther"></span>
+    <div role="group" aria-label="全油门曲线"><button id="gaKW" aria-pressed="true">功率</button><button id="gaNm" aria-pressed="false">扭矩</button></div>
+   </div>
+   <canvas id="gaGraph" width="960" height="336" aria-label="两台发动机的全油门输出，横轴为转速"></canvas>
+   <div class="gaValue"><output id="gaRead"></output><span id="gaUnit"></span></div>
+  </div>
+  <p class="gaNote" id="gaNote"></p>
+  <p class="gaSource">低中转按游戏起步目标调校，高转参考 Rotax 手册和 X30 台架曲线。两车独立计时。</p>
+  </div>
+  <button id="gaUse">使用这台车</button>
+ </section>
+ <div id="gaOrbit" aria-hidden="true"><span>↔ &nbsp; 拖动查看车身</span></div>
+</dialog>
+
 <dialog id="driving" aria-labelledby="driveTitle">
  <form method="dialog">
   <header><h2 id="driveTitle"><i class="stripes"></i>驾驶设置</h2><span class="drivePhysics">高拟真</span>
@@ -1062,27 +1310,52 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
   <div class="options" role="group" aria-label="操作方式">
    <button id="driveManual" type="button">手动</button>
    <button id="driveAssist" type="button">油刹辅助</button>
-   <button id="driveGuide" type="button">轻松驾驶</button>
+   <button id="driveGuide" type="button">跟线辅助</button>
   </div>
   <div id="guideControls">
    <div class="assistAxis">
     <label for="turnLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.3 10Q12 8 20.7 10M3.5 12Q11 12 11 21M20.5 12Q13 12 13 21"/></svg>转向辅助</label>
     <output id="turnValue" for="turnLevel"></output>
     <input type="range" id="turnLevel" min="0" max="100" step="1" value="0">
-    <small>自己转向</small><small>自动跟弯</small>
+    <small>自己转向</small><small>自动跟线</small>
    </div>
    <div class="assistAxis">
     <label for="pedalLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M4 10l2 1M12 5v2M20 10l-2 1M12 15l4-6"/><circle cx="12" cy="16" r="1.5"/></svg>油刹辅助</label>
     <output id="pedalValue" for="pedalLevel"></output>
     <input type="range" id="pedalLevel" min="0" max="100" step="1" value="0">
-    <small>自己控速</small><small>弯前减速</small>
+    <small>自己控速</small><small>自动油刹</small>
    </div>
   </div>
   <p id="assistInfo"></p>
+  <label class="lineOption" id="lineOption" for="groundLine">
+   <span class="lineName"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 3-16m13 16L17 4M9 13l3-3 3 3m-6 5 3-3 3 3M10 7l2-2 2 2"/></svg>地面行车线</span>
+   <input type="checkbox" id="groundLine" role="switch" aria-label="地面行车线" aria-describedby="lineLegend">
+   <small id="lineLegend"><span>加速</span><span>收油</span><span>刹车</span></small>
+  </label>
   <div class="driveResult"><span id="driveResultName"></span><b id="driveBest"></b></div>
   <p id="driveLapNote" hidden>更改辅助后，本圈不计成绩。下次过线重新计时。</p>
   <button id="driveApply" type="submit">应用设置<svg class="icon"><use href="#go"/></svg></button>
  </form>
+</dialog>
+
+<dialog id="phonePanel" aria-labelledby="phTitle">
+ <header><div class="phWord"><i></i>P1 <span>/</span> REMOTE</div><button id="phX" aria-label="关闭" title="关闭">×</button></header>
+ <section id="phJoin">
+  <div class="phQR"><canvas id="phCode" width="360" height="360" aria-label="手机控制器临时配对二维码"></canvas></div>
+  <div class="phHow">
+   <h2 id="phTitle">手机控制器</h2>
+   <p>手机和电脑连接同一局域网。用手机相机扫码，在系统浏览器中打开。</p>
+   <div id="phNumeric" aria-label="临时配对码"></div>
+   <div class="phSmall">也可以在遥控页输入上方配对码。<br>配对码 3 分钟内有效，请勿外传。</div>
+  </div>
+ </section>
+ <section id="phActive" hidden>
+  <strong>手机已直连</strong><span id="phDelay"></span>
+  <div id="phMonitor"><div>左转 / 右转<b id="phSteering">0%</b><i></i></div><div>油门<b id="phPower">0%</b><i></i></div><div>刹车<b id="phStop">0%</b><i></i></div></div>
+  <p>在手机上选择滑块或重力转向。松开油刹后即可开始。断开或切换输入设备会结束本次配对。</p>
+ </section>
+ <div id="phURL"><span>youknowwoshinailong-dot.github.io/p1/controller/</span><button id="phCopy">复制网址</button></div>
+ <footer><span id="phStatus" role="status"></span><button id="phNew">刷新配对码</button><button id="phOff" hidden>断开手机</button><button id="phDone" hidden>完成</button></footer>
 </dialog>
 
 <dialog id="wPanel" aria-labelledby="wTitle">
@@ -1184,12 +1457,12 @@ body[data-pack=true] #menu .intro h1 span{max-width:min(9.8em,51vw);white-space:
 
 <script>
 (() => {
-  const file = 'assets/ff886aac1e5040abfadf.js';
+  const file = 'assets/24aa9e309ee56122e42a.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-/4hqrB5QQKv63wlYe8zjNtPEST6FPsmPCkKBUuHQbVg=';
+    script.integrity = 'sha256-JKqeMJ7lYSLkKveXK2cGZIq/SnCLPZ+ItPt7tY4bGIk=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
