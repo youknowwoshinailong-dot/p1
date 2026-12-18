@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#090e10">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>顺德 P1 · 手机卡丁车</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./pwa/p1-180.png"><title>顺德 P1 · 手机卡丁车</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;position:fixed;inset:0;overflow:hidden;background:#090e10;overscroll-behavior:none}
@@ -27,6 +27,6 @@ if(window.ResizeObserver)new ResizeObserver(fit).observe(stage);
 async function lock(){try{await screen.orientation?.lock?.('landscape')}catch{}}
 lock();
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lock();fit()});
-game.src='drive-732c6f73510ebf7a4324.html'
+game.src='drive-360c773f9d2a4c90aa42.html'
 </script></body></html>
 

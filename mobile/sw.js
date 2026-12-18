@@ -1,9 +1,9 @@
-const version="b246e31c04482fa61ff8",manifest=[["index.html","sha256-nKWxTMg6xWaaeyZL3zIN9hOfVTKOf/LbsQfc02fJk80="],["drive-732c6f73510ebf7a4324.html","sha256-cyxvc1EOv3pDJAgOD/pgmJPoJFKNI3Vqickn09CB2CQ="],["assets/69c3170fec796ef13af1.js","sha256-acMXD+x5bvE68aK7SD2donodyI9XSogsgesPAzuOa00="],["assets/215a93c696f442034a46.woff2","sha256-IVqTxpb0QgNKRvuzgpWPdT/aYOMEkGg67qayNfy7K2Y="],["assets/59b48100622b2dea5b10.woff2","sha256-WbSBAGIrLepbELv56Y0C7s8g6orgAIIYd/LUcOwW7lU="],["manifest.webmanifest","sha256-P5L/bTYH5svpkbjp7X70zM1n6CNOXSTM4IxPj8qB+Mw="],["pwa/p1-180.png","sha256-FqbydvXrHatk3Vew0op7N7PXksYFgEncnWqGUGymP+4="],["pwa/p1-192.png","sha256-yU6mb0bZ350OxRrc+pgHrAVVzJeuas4dnXJqm+UpyKI="],["pwa/p1-512.png","sha256-/rYi8jcmMsIyBqphI0YikaGtZLPoEvxsM+WaVLTclZc="]];
+const version="692a20443b59df01c369",manifest=[["index.html","sha256-uiL0JBfdbM/RRog05/jCB4pSS/7pICQSWVwmJAa7CCk="],["drive-360c773f9d2a4c90aa42.html","sha256-Ngx3P50qTJCqQt7YQEM7MpWiBr+4TbsKEOsXK/GU4uk="],["assets/561c7aeb73b8b9f95aba.js","sha256-Vhx663O4uflauvvb91e/BksoeVnxA0tNFu0qhTA+yOI="],["assets/215a93c696f442034a46.woff2","sha256-IVqTxpb0QgNKRvuzgpWPdT/aYOMEkGg67qayNfy7K2Y="],["assets/59b48100622b2dea5b10.woff2","sha256-WbSBAGIrLepbELv56Y0C7s8g6orgAIIYd/LUcOwW7lU="],["manifest.webmanifest","sha256-P5L/bTYH5svpkbjp7X70zM1n6CNOXSTM4IxPj8qB+Mw="],["pwa/p1-180.png","sha256-FqbydvXrHatk3Vew0op7N7PXksYFgEncnWqGUGymP+4="],["pwa/p1-192.png","sha256-yU6mb0bZ350OxRrc+pgHrAVVzJeuas4dnXJqm+UpyKI="],["pwa/p1-512.png","sha256-/rYi8jcmMsIyBqphI0YikaGtZLPoEvxsM+WaVLTclZc="]];
 // Only the P1 launch page and its program/fonts. The data loader handles
 // the circuit, car and textures separately, including Range retries.
 const root=self.registration.scope;
 const route=name=>new URL(name,root).href;
-const key='p1-mobile105-shell-'+version;
+const key='p1-mobile117-shell-'+version;
 const entries=new Map(manifest.map(([path,integrity])=>[route(path),integrity]));
 const pages=new Set(['./','index.html','pad','pad.html'].map(route));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -28,7 +28,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const name of await caches.keys())if(name.startsWith('p1-mobile105-shell-')&&name!==key)await caches.delete(name);
+ for(const name of await caches.keys())if(name.startsWith('p1-mobile117-shell-')&&name!==key)await caches.delete(name);
  await self.clients.claim();
 })()));
 self.addEventListener('message',event=>{
