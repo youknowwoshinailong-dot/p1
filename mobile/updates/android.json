@@ -1,10 +1,10 @@
 {
   "app": "MyCarting",
-  "versionName": "1.14.5",
-  "versionCode": 127,
-  "size": 100256780,
-  "sha256": "1657977c2f4647edca21ab553d2ee96c1c621bd9f1a4c8e4a5cac38ed6c1ae04",
-  "url": "https://youknowwoshinailong-dot.github.io/p1/mobile/updates/MyCarting-Android-1.14.5.apk",
-  "notes": "一步升级至 1.14.5。保留玩家数据，内置沙井 v2，电脑与手机通过腾讯云联机。以后从腾讯云检查更新。",
-  "publishedAt": "2026-12-19T20:50:18+09:00"
+  "versionName": "1.14.7",
+  "versionCode": 129,
+  "size": 100260876,
+  "sha256": "0e2a84009a94d5d64c60a95002a0efb9c2784d5d2a1a28a495bc3f9d337746ea",
+  "url": "https://youknowwoshinailong-dot.github.io/p1/mobile/updates/MyCarting-Android-1.14.7.apk",
+  "notes": "一步升级至 1.14.7，弱网自动重连。房主和车手更新后保留原车位最多 75 秒。请直接覆盖安装，保留玩家数据。",
+  "publishedAt": "2026-12-19T13:50:21Z"
 }
