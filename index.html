@@ -1674,7 +1674,7 @@ body:has(#garage[open]) #menu{visibility:hidden}
   <div class="phQR"><canvas id="phCode" width="360" height="360" aria-label="手机控制器临时配对二维码"></canvas></div>
   <div class="phHow">
    <h2 id="phTitle">手机控制器</h2>
-   <p>手机和电脑连接同一局域网。用手机相机扫码，在系统浏览器中打开。</p>
+   <p>连接同一 Wi-Fi 后扫码。直连失败时，可在手机上选择加密中转。</p>
    <div id="phNumeric" aria-label="临时配对码"></div>
    <div class="phSmall">也可以在遥控页输入上方配对码。<br>配对码 3 分钟内有效，请勿外传。</div>
   </div>
@@ -1891,12 +1891,12 @@ body:has(#garage[open]) #menu{visibility:hidden}
 
 <script>
 (() => {
-  const file = 'assets/7e0242af63097cea1591.js';
+  const file = 'assets/75d2a67273a135a86cfc.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-fgJCr2MJfOoVkVtc/AtSCWUY8VOZA2u4Xrw/3xoWwws=';
+    script.integrity = 'sha256-ddKmcnOhNahs/Np8PenHGq+174dA2Oe0E0fi1RPfh0E=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
