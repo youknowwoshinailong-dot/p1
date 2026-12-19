@@ -1,0 +1,10 @@
+{
+  "app": "MyCarting",
+  "versionName": "1.14.5",
+  "versionCode": 127,
+  "size": 100256780,
+  "sha256": "1657977c2f4647edca21ab553d2ee96c1c621bd9f1a4c8e4a5cac38ed6c1ae04",
+  "url": "https://youknowwoshinailong-dot.github.io/p1/mobile/updates/MyCarting-Android-1.14.5.apk",
+  "notes": "一步升级至 1.14.5。保留玩家数据，内置沙井 v2，电脑与手机通过腾讯云联机。以后从腾讯云检查更新。",
+  "publishedAt": "2026-12-19T20:50:18+09:00"
+}
