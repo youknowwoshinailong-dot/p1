@@ -1941,12 +1941,12 @@ body:has(#garage[open]) #menu{visibility:hidden}
 
 <script>
 (() => {
-  const file = 'assets/058e6a76b11b80130719.js';
+  const file = 'assets/236d54087b828cc8b7f8.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-BY5qdrEbgBMHGYqqNNunlEKbpirzhj7KV3wnk/lHmcI=';
+    script.integrity = 'sha256-I21UCHuCjMi3+B5bpOiA+iLBIPDb1jTdvfeZuiXt9Ww=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
