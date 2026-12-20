@@ -1300,47 +1300,13 @@ body[data-forward-only] #direction #forward{grid-column:1/-1;cursor:default;opac
 body[data-touch=on][data-view=menu] #menu .intro h1 .mc-word svg.brand{width:5.6em}
 body[data-touch=on][data-view=menu] #menu .intro h1>span{font-size:2em;letter-spacing:0;max-width:none}
 
+@media(max-width:390px){
+ #tracks .tm-item{grid-template-columns:clamp(40px,50vw - 119px,72px) minmax(0,1fr) auto;gap:7px;padding-inline:8px}
+ #tracks .tm-item strong{font-size:1em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+ #tracks .tm-item small{text-wrap:balance}
+}
+
 #menu #activityNav #driveSetup[data-special="1"]{color:var(--green);border-color:#cfff4088}
-#driving{color:#f7f9f6;background:#0d161bec;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:10px;padding:0;max-width:none;width:min(94vw,31em);max-height:95dvh;font-size:clamp(14px,min(1.24vw,1.98svh),22px);overscroll-behavior:contain;box-shadow:0 20px 90px #0008;scrollbar-width:thin}
-#driving::backdrop{background:#030808aa}
-#driving form{display:grid;gap:1.02em;padding:1.25em 1.6em 1.55em}
-#driving header{position:static;display:flex;align-items:center;justify-content:space-between}
-#driving h2{font-size:1.45em;line-height:1;margin:0;font-weight:800;display:flex;align-items:center;gap:.24em}
-#driving .stripes{font-size:.8em;margin-left:.15em}
-#driveClose{height:2.55em;width:2.55em;display:grid;place-items:center;border-radius:4px}
-#driveClose svg{stroke:currentColor;width:1.65em;stroke-width:2;fill:none}
-.drivePhysics{color:var(--green);font-size:.84em;letter-spacing:.08em;font-weight:700;margin:0 auto 0 1.2em;padding:.08em 0 .08em 1em;border-left:1px solid #ffffff47}
-#driving .options{display:flex;gap:.5em}
-#driving .options button{flex:1;min-height:3em;background:#ffffff0b;border:1px solid #ffffff40;border-radius:4px;font-weight:700}
-#driving .options [aria-pressed=true]{border-color:var(--green);color:var(--green);background:#d0ff4014}
-#driving :is(.options button,#driveClose):hover{background:#ffffff22}
-#driving .options button[aria-pressed=true]:hover{color:var(--green);background:#d0ff4029}
-#driving button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#stabilityControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35em;border-top:1px solid #ffffff23;padding-top:.9em}
-#stabilityControls .assistAxis small{grid-column:1/-1;text-align:left}
-#stabilityControls .assistAxis label{white-space:nowrap}
-#stabilityControls output{font-size:1.32em}
-#stabilityControls input{touch-action:none}
-@media(max-width:425px){#stabilityControls .assistAxis svg{display:none}}
-#guideControls{display:grid;gap:1.05em;padding-top:.15em}
-.assistAxis{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0}
-.assistAxis label{display:flex;align-items:center;gap:.5em;font-weight:650}
-.assistAxis svg{width:1.27em;height:1.27em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.assistAxis output{font:600 1.56em/1 Grid,sans-serif;color:var(--green);justify-self:end;font-variant-numeric:tabular-nums}
-.assistAxis small{font-size:.78em;line-height:1.3;color:#acbabe}
-.assistAxis small:last-child{text-align:right}
-.assistAxis input{display:block;min-width:0;width:100%;grid-column:1/-1;margin:0;height:1.85em;min-height:26px;font:inherit;cursor:pointer;accent-color:var(--green);appearance:none;background:linear-gradient(to right,var(--green) var(--fill),#465359 var(--fill)) center/100% .28em no-repeat}
-.assistAxis input::-webkit-slider-thumb{appearance:none;width:1em;height:1em;border:2px solid #0b171b;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #ffffff4a}
-.assistAxis input::-moz-range-thumb{width:.83em;height:.83em;border:2px solid #0b171b;border-radius:50%;background:white}
-.assistAxis input:focus-visible{outline:1px solid #dce7ea;outline-offset:-1px;border-radius:4px}
-.assistAxis input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #d0ff4077}
-#driving p{font-size:.9em;margin:0;line-height:1.6;color:#d1dadd}
-#assistInfo{min-height:3.2em;text-wrap:balance}
-#driving #driveLapNote{color:#ffe298;font-size:.82em}
-.driveResult{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.96em;border-top:1px solid #ffffff23;padding-top:.88em}
-#driveBest{font:700 1.34em Grid;color:var(--green)}
-#driveApply{display:flex;align-items:center;justify-content:space-between;min-height:2.9em;padding:.65em 1.1em;font-size:1.12em;font-weight:800;border-radius:4px;color:#0a100c;background:var(--green)}
-#driveApply:hover{background:#ddff7b}
 #driveHint{position:absolute;top:calc(var(--pad) + 128 * var(--u));left:var(--pad);font-size:clamp(12px,calc(14 * var(--u)),32px);line-height:1.3;font-weight:700;padding:.4em .72em;border-left:.26em solid currentColor;color:#fff;background:#071215df;border-radius:2px}
 #driveHint[data-active="1"]{color:var(--green)}
 [data-touch=on] #driveHint{left:var(--tl);top:calc(var(--tt) + 125 * var(--tu));font-size:clamp(11px,calc(15 * var(--tu)),21px)}
@@ -1352,27 +1318,6 @@ body[data-touch=on][data-view=menu] #menu .intro h1>span{font-size:2em;letter-sp
 @media(max-width:480px) and (max-aspect-ratio:107/100){
  #menu #activityNav svg{display:none}
  #menu #activityNav :is(button,#tracksBtn){font-size:clamp(12px,3.5vw,15px);letter-spacing:0}
- #driving form{padding:1em;gap:.95em}
-}
-@media(max-height:660px){
- #driving form{padding:.8em 1.1em 1em;gap:.72em}
- #guideControls{gap:.66em}
-}
-@media(max-width:365px){
- #driving .options{gap:.38em}
- #driving .options button{padding:.15em;font-size:.9em}
-}
-@media(max-height:600px) and (min-aspect-ratio:107/100){
- #driving{width:min(96vw,52em);font-size:clamp(12px,3.65svh,15px)}
- #driving form{grid-template-columns:1fr 1fr;gap:.62em 1.3em;padding:.7em 1.1em .9em}
- #driving header{grid-column:1/-1}
- #guideControls{grid-column:2;grid-row:2/6;align-self:center;gap:.9em}
- #driving form:has(#guideControls[hidden]){grid-template-columns:1fr}
- #driving:has(#guideControls[hidden]){width:min(95vw,33em)}
- #driving .options{gap:.35em}
- #driving .options button{min-height:2.65em;padding:.2em;font-size:.9em}
- .driveResult{padding:0;border:0}
- #driveApply{min-height:2.65em;padding:.38em .8em;grid-column:1}
 }
 @media(max-width:423px) and (min-aspect-ratio:107/100){
  #menu #activityNav :is(button,#tracksBtn){padding:0 .4em}
@@ -1399,27 +1344,257 @@ body[data-touch=on][data-view=menu] #menu .intro h1>span{font-size:2em;letter-sp
 #lineLegend.speedScale{gap:.6em;align-items:center}
 #lineLegend.speedScale i{width:8em;height:.56em;border-radius:1em;background:linear-gradient(90deg,#ff2117,#ffdb14,#0af24d)}
 .lineOption:has(:disabled){cursor:default;opacity:.66}
-@media(max-height:710px){#driving form{gap:.6em;padding:.78em 1.1em}.lineOption{padding-top:.62em;row-gap:.25em}#guideControls{gap:.5em}}
-@media(max-height:600px) and (min-aspect-ratio:107/100){#guideControls{grid-row:2/5}.lineOption{grid-column:2;grid-row:5/7}.driveResult{grid-column:1}#driving form:has(#guideControls[hidden]) .lineOption{grid-column:auto;grid-row:auto}}
 
+/* The rail and detail occupy different scrollports. Actions have their own
+   grid row so that the final control can never move under a fixed button. */
+body #driving[open],body #driving[open]:has(#guideControls[hidden]){
+ --side:clamp(130px,22vw,222px);--inset:clamp(15px,2.05vw,29px);--space:clamp(10px,1.45vh,16px);
+ --line:#ffffff22;--muted:#b4c4ce;--thumb:22px;--action:clamp(44px,6.1vh,54px);
+ width:min(93vw,964px);height:min(90vh,784px);height:min(90dvh,784px);
+ max-width:calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)));
+ max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));
+ border:1px solid #485e69;border-radius:17px;background:#101a21;box-shadow:0 24px 80px #02080ead;
+ padding:0;color:#f6fafc;overflow:hidden;overscroll-behavior:contain;backdrop-filter:none;
+ font-size:clamp(14px,min(1.56vw,2.08vh),18px);line-height:1.42;
+}
+body #driving[open]::backdrop{background:#02080ecd;backdrop-filter:none}
+#driving [hidden]{display:none!important}
+#driving[open] form#driveForm.driveLayout{
+ width:100%;height:100%;display:grid;grid-template-columns:var(--side) minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "rail detail" "rail actions";
+ margin:0;padding:0;gap:0
+}
+#driveForm>*{min-width:0;min-height:0}
+#driving #driveForm .experienceBar{
+ grid-area:bar;position:static;display:flex;justify-content:space-between;align-items:center;
+ background:linear-gradient(100deg,#1a2a34,#132129);margin:0;border-bottom:1px solid var(--line);
+ padding:clamp(9px,1.48vh,15px) var(--inset)
+}
+#driving #driveTitle{margin:0;display:flex;align-items:center;gap:.54em;font-size:1.36em;font-weight:800;line-height:1.1}
+#driving .experienceBar svg,#driving .experienceTabs svg,#driving .assistAxis svg{
+ fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8
+}
+#driving #driveTitle svg{width:1.8em;height:1.8em;padding:.26em;color:#15210d;background:var(--green);border-radius:50%}
+#driving #driveForm #driveClose{
+ min-width:42px;min-height:42px;width:2.48em;height:2.48em;padding:0;
+ display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;background:#ffffff0a
+}
+#driving #driveClose svg{height:1.24em;width:1.24em;stroke-width:2.2}
+#driving #driveForm button{transform:none;cursor:pointer;touch-action:manipulation;font-weight:700;
+ transition:background-color .12s,color .12s,filter .12s}
+#driving #driveForm button:active{filter:brightness(.87)}
+#driving #driveForm :is(button,input):focus-visible{outline:2px solid white;outline-offset:2px}
+#driving #driveForm :is(.experienceTabs,[role=tabpanel]){
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#536b77 transparent;
+ scroll-padding-block:10px;-webkit-overflow-scrolling:touch;touch-action:pan-y
+}
+#driving :is(.experienceTabs,[role=tabpanel])::-webkit-scrollbar{width:6px}
+#driving :is(.experienceTabs,[role=tabpanel])::-webkit-scrollbar-thumb{background:#546b78;border-radius:8px}
+#driving .experienceTabs{
+ grid-area:rail;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:#0e181f;
+ border-right:1px solid var(--line);padding:var(--inset) clamp(9px,1.2vw,16px)
+}
+#driving .experienceTabs button{
+ flex:none;min-height:clamp(48px,6.8vh,60px);display:flex;align-items:center;text-align:left;
+ border:1px solid transparent;border-radius:9px;gap:.66em;color:#b3c4ce;padding:.6em .82em;line-height:1.4
+}
+#driving .experienceTabs button[aria-selected=true]{background:var(--green);color:#101a12}
+#driving .experienceTabs svg{width:1.39em;height:1.39em;flex:none}
+#driving .experienceTabs button::after{content:'';display:block;width:.38em;height:.38em;border:solid currentColor;
+ border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:auto;margin-right:.15em;opacity:.64;flex:none}
+#driving .experienceTabs button[aria-selected=true]::after{opacity:1}
+#driving [role=tabpanel]{
+ grid-area:detail;display:flex;flex-direction:column;gap:var(--space);padding:var(--inset);
+ background:linear-gradient(160deg,#15232c,#101b23)
+}
+#driving #driveScroll{grid-area:detail;position:relative;z-index:1;align-self:stretch;justify-self:end;width:3px;
+ margin:9px 4px 9px 0;border-radius:5px;pointer-events:none;background:#c6dbe61c}
+#driveScroll i{position:absolute;inset-inline:0;border-radius:inherit;background:#b3cbd7a6}
+@media(pointer:fine){
+ #driving #driveScroll{display:none}
+}
+@media(pointer:coarse){
+ #driving #driveForm [role=tabpanel]{scrollbar-width:none}
+ #driving #driveForm [role=tabpanel]::-webkit-scrollbar{width:0}
+}
+#driving [role=tabpanel]:focus-visible{outline:2px solid #ccdbe4;outline-offset:-3px}
+#driving [role=tabpanel]>*{flex:none;min-width:0}
+#driving #driveForm .options{
+ display:grid;grid-template-columns:.82fr 1fr 1fr;border:1px solid #ffffff24;border-radius:10px;
+ padding:4px;gap:4px;background:#0b151b
+}
+#driving #driveForm .options button{
+ font-size:.96em;line-height:1.35;padding:.38em .15em;min-width:0;border:1px solid transparent;
+ border-radius:7px;min-height:var(--action);color:#cdd9df;white-space:nowrap
+}
+#driving #driveForm .options button[aria-pressed=true]{color:var(--green);background:#293a25;border-color:#bfe85f99}
+#driving #driveForm #assistInfo{line-height:1.55;text-wrap:pretty;margin:0 2px;color:#c5d2db;font-size:.9em}
+#driving #driveForm #autoInfo{
+ display:grid;gap:.45em;padding:1em;border:1px solid var(--line);border-radius:10px;background:#1b2b35;align-content:start
+}
+#driving #driveForm :is(#guideControls,#stabilityControls){
+ display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:12px;
+ background:#ffffff09;padding:0;align-self:stretch
+}
+#driving #driveForm .assistAxis,#driving .vibrationChannel{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0;
+ padding:clamp(11px,1.62vh,17px) clamp(13px,1.6vw,23px)
+}
+#driving .assistAxis+.assistAxis{border-top:1px solid var(--line)}
+#driving .assistAxis label,#driving .vibrationChannel label{font-weight:700;font-size:1.02em;line-height:1.4}
+#driving .assistAxis label{display:flex;align-items:center;gap:.53em}
+#driving .assistAxis svg{width:1.32em;height:1.32em;flex:none;color:#d8e4eb}
+#driving #driveForm .assistAxis output,#driving .vibrationReading output{
+ font:700 1.52em/1.12 Arial,sans-serif;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.04em
+}
+#driving #driveForm .assistAxis small{font-size:max(12px,.81em);line-height:1.36;color:var(--muted);display:block}
+#driving #guideControls small:last-child{text-align:right}
+#driving #stabilityControls small{grid-column:1/-1}
+#driving .rangeSurface{grid-column:1/-1;display:flex;min-width:0;cursor:pointer;touch-action:pan-y}
+#driving .rangeSurface input{pointer-events:none}
+#driving #driveForm input[type=range]{
+ width:100%;height:44px;min-height:0;min-width:0;margin:0;border:0;padding:0;grid-column:1/-1;
+ appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;accent-color:var(--green);background:none;border-radius:5px
+}
+#driving #driveForm input[type=range]::-webkit-slider-runnable-track{
+ height:5px;border-radius:9px;background:linear-gradient(90deg,var(--green) var(--fill,0%),#52636c var(--fill,0%))
+}
+#driving #driveForm input[type=range]::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;margin-top:calc((5px - var(--thumb)) / 2);
+ width:var(--thumb);height:var(--thumb);border-radius:50%;border:3px solid var(--green);background:#fcfff5;
+ box-shadow:0 1px 6px #000a
+}
+#driving #driveForm input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 5px #d0ff4030}
+#driving input[type=range]::-moz-range-track{height:5px;background:#52636c;border-radius:9px}
+#driving input[type=range]::-moz-range-progress{height:5px;background:var(--green);border-radius:9px}
+#driving input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);height:var(--thumb);
+ border:3px solid var(--green);border-radius:50%;background:white}
+#driving #driveForm #aidPage #lineOption{
+ border:1px solid var(--line);border-radius:12px;background:#ffffff09;padding:.84em 1.14em;row-gap:.38em;
+ min-height:0;align-items:center;align-self:stretch
+}
+#driving #driveForm #lineOption:has(:checked){border-color:#caff4048;background:#222f26}
+#driving #driveForm #lineLegend{display:flex;flex-wrap:wrap;align-items:center;font-size:max(12px,.8em);padding:0;gap:.63em}
+#driving #driveForm #lineLegend.speedScale i{width:clamp(52px,9vw,110px)}
+#driving #driveForm #groundLine{font-size:1.12em}
+#driving #vibrationPage .vibrationGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space);flex:1 0 auto}
+#driving #vibrationPage .vibrationChannel{
+ align-content:center;border:1px solid #ffffff26;background:#ffffff0b;border-radius:12px
+}
+#driving .vibrationChannel label{font-size:1.09em}
+#driving .vibrationReading{display:flex;align-items:baseline;gap:.58em;justify-content:end}
+#driving .vibrationReading span{font-size:.84em;color:var(--muted)}
+#driving .vibrationReading output{font-size:1.94em}
+#driving .vibrationChannel small{grid-column:1/-1;color:#c0d0d9;line-height:1.42;font-size:max(12px,.84em);margin-top:.55em}
+#driving .vibrationTicks{display:flex;grid-column:1/-1;justify-content:space-between;font:600 max(11px,.76em)/1.28 Arial,sans-serif;
+ margin-inline:calc(var(--thumb) / 2);color:#acbfcb;font-variant-numeric:tabular-nums}
+#driving .vibrationTicks span{width:0;display:flex;justify-content:center}
+#driving .driveFooter{grid-area:actions;border-top:1px solid var(--line);padding:clamp(10px,1.58vh,18px) var(--inset);background:#121f27}
+#driving .driveFooter [data-actions]{display:flex;align-items:center;gap:.68em}
+#driving #driveForm .driveResult,#driving .vibrationInfo{grid-area:auto;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.27em .87em;
+ flex:1;min-width:0;color:#bfced6;line-height:1.4;font-size:.87em;border:0}
+#driving #driveBest{font:600 1.34em/1 Grid,sans-serif;color:var(--green);white-space:nowrap}
+#driving .vibrationInfo{display:block}
+#driving #vibrationDevice{display:block;font-size:max(11px,.93em);color:#abc0cc}
+#driving #driveForm #driveLapNote{margin:0 0 .43em;font-size:max(11px,.84em);color:#ffdb92;line-height:1.46}
+#driving #driveForm .driveFooter button{
+ grid-area:auto;display:flex;align-items:center;justify-content:center;gap:.7em;line-height:1.2;font-size:1em;font-weight:750;
+ color:#111c10;background:var(--green);padding:.45em 1.4em;border-radius:8px;min-height:var(--action);white-space:nowrap
+}
+#driving #driveForm #vibrationReset{background:#ffffff0a;border:1px solid #ffffff40;color:#fff}
+@media(hover:hover){
+ #driving #driveForm button:hover:not([aria-selected=true]):not([aria-pressed=true]){filter:brightness(1.13)}
+ #driving #driveForm .experienceTabs button:hover:not([aria-selected=true]){background:#ffffff0f;color:#fff}
+}
 
-@media(min-height:601px) and (max-height:800px){
- #driving form{gap:.62em;padding:.9em 1.2em}
- #guideControls{gap:.52em}
- #stabilityControls,.lineOption,.driveResult{padding-top:.55em}
+@media(max-height:610px),(max-width:760px){
+ body #driving[open],body #driving[open]:has(#guideControls[hidden]){
+  --inset:clamp(12px,2vw,18px);--space:10px;--side:clamp(130px,21vw,188px);--action:42px;
+  font-size:clamp(13px,1.87vw,16px);width:96vw;height:95vh;height:95dvh;border-radius:13px
+ }
+ #driving #driveForm .experienceBar{padding:6px var(--inset)}
+ #driving #driveTitle{font-size:1.25em}
+ #driving #driveForm .experienceTabs{padding:var(--inset) 9px}
+ #driving .experienceTabs button{min-height:46px;gap:.51em;padding:.56em .64em}
+ #driving #driveForm .assistAxis,#driving #vibrationPage .vibrationChannel{padding:11px 15px}
+ #driving #driveForm #assistInfo{font-size:max(.91em,12px)}
+ #driving .driveFooter{padding:8px var(--inset)}
+ #driving #driveForm .driveFooter button{padding-inline:1.1em}
+ #driving .vibrationChannel small{margin-top:.39em}
 }
-@media(max-height:600px) and (min-aspect-ratio:107/100){
- #driving form,#driving form:has(#guideControls[hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em 1.4em}
- #driving:has(#guideControls[hidden]){width:min(96vw,52em)}
- #driving #guideControls{grid-column:2;grid-row:2/5;gap:.3em}
- #stabilityControls{grid-column:1;grid-row:4;gap:.8em;padding-top:.35em}
- #driving #lineOption,#driving form:has(#guideControls[hidden]) #lineOption{grid-column:2;grid-row:5/7}
- #driving form:has(#guideControls[hidden]) #stabilityControls{grid-column:2;grid-row:2/5;grid-template-columns:1fr;border:0;padding-top:0}
- .driveResult,#driveApply,#driveLapNote{grid-column:1}
- #driving #assistInfo{min-height:auto}
- #stabilityControls .assistAxis small{font-size:.75em}
- #stabilityControls .assistAxis svg{display:none}
+@media(min-width:626px) and (max-height:610px){
+ #driving #vibrationPage .vibrationChannel{grid-template-columns:auto minmax(0,1fr) auto;column-gap:.8em}
+ #driving #vibrationPage .vibrationChannel small{grid-column:2;grid-row:1;margin:0}
+ #driving .vibrationReading{grid-column:3;grid-row:1}
 }
+@media(min-width:626px){
+ #driving #driveForm #stabilityControls .assistAxis{grid-template-columns:auto minmax(0,1fr) auto;column-gap:.85em}
+ #driving #driveForm #stabilityControls .assistAxis small{grid-column:2;grid-row:1}
+ #driving #driveForm #stabilityControls .assistAxis output{grid-column:3;grid-row:1}
+}
+@media(min-height:611px) and (min-width:760px){
+ #driving #driveForm #aidPage{padding-block:17px;gap:10px}
+ #driving #driveForm .assistAxis{padding-block:8px}
+ #driving #driveForm .assistAxis input[type=range]{height:40px}
+ #driving #driveForm #aidPage #lineOption{padding-block:.62em}
+}
+@media(max-width:625px){
+ body #driving[open],body #driving[open]:has(#guideControls[hidden]){--side:98px;--inset:12px;--space:9px;--thumb:20px}
+ #driving #driveForm .experienceTabs{padding:var(--inset) 7px}
+ #driving .experienceTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.32em;font-size:13px;min-height:66px;padding:.64em .23em}
+ #driving .experienceTabs button::after{display:none}
+ #driving .experienceTabs svg{width:1.62em;height:1.62em}
+ #driving #driveForm .assistAxis,#driving #vibrationPage .vibrationChannel{padding:11px 12px}
+ #driving .driveFooter [data-actions]{gap:7px}
+ #driving #driveForm .driveFooter button{padding-inline:1em}
+ #driving #driveForm #lineLegend{font-size:11px}
+ #driving .vibrationReading span{display:none}
+ #driving #driveForm .vibrationInfo{font-size:12px}
+}
+@media(max-width:459px){
+ body #driving[open],body #driving[open]:has(#guideControls[hidden]){
+  max-width:96vw;--side:clamp(76px,22.5vw,98px);--space:10px;--inset:clamp(8px,2.62vw,12px);--action:44px;
+  font-size:clamp(13px,3.6vw,15px)
+ }
+ #driving #driveForm .experienceBar{padding:7px 12px}
+ #driving #driveForm .experienceTabs{padding:var(--inset) 5px}
+ #driving .experienceTabs button{font-size:clamp(12px,3.43vw,14px);border-radius:7px}
+ #driving #driveForm .options{padding:2px;gap:2px;grid-template-columns:.71fr 1fr 1fr}
+ #driving #driveForm .options button{font-size:clamp(12px,3.18vw,14px);padding:0}
+ #driving #driveForm .assistAxis,#driving #vibrationPage .vibrationChannel{padding:11px}
+ #driving .vibrationChannel label{font-size:1em}
+ #driving .vibrationReading output{font-size:1.61em}
+ #driving #driveForm .assistAxis output{font-size:1.38em}
+ #driving #driveForm #aidPage #lineOption{padding:.8em}
+ #driving #driveForm #lineLegend{grid-column:1/-1;grid-row:2;gap:.44em}
+ #driving #driveForm #groundLine{grid-row:1;font-size:1em}
+ #driving #driveForm .driveFooter [data-actions]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #driving #driveForm .driveFooter :is(.vibrationInfo,.driveResult,#driveApply){grid-column:1/-1}
+ #driving #driveForm .driveResult{justify-content:space-between;gap:4px}
+ #driving .vibrationInfo{font-size:12px}
+ #driving #driveForm .assistAxis small{font-size:11px}
+ #driving #driveForm #autoInfo{padding:9px}
+ #driving #driveForm .driveFooter button{padding-inline:4px}
+}
+@media(max-width:360px){
+ #driving #driveForm .assistAxis label svg{display:none}
+ #driving #driveForm .vibrationReading output{font-size:1.47em}
+ #driving #driveForm #vibrationPage .vibrationChannel{padding-inline:9px}
+ #driving #driveForm #vibrationPage label{font-size:12px}
+}
+@media(max-height:355px){
+ body #driving[open],body #driving[open]:has(#guideControls[hidden]){--action:38px;--space:7px;--inset:10px;font-size:13px}
+ #driving #driveForm .experienceBar{padding:3px 11px}
+ #driving #driveForm #driveClose{min-height:38px;min-width:38px}
+ #driving #driveForm .driveFooter{padding:6px 10px}
+ #driving #driveForm .experienceTabs button{min-height:44px}
+ #driving #driveForm .vibrationChannel,#driving #driveForm .assistAxis{padding:9px 12px}
+ #driving #driveForm input[type=range]{height:40px}
+ #driving #driveForm .options{order:-2}
+ #driving #driveForm #guideControls{order:-1}
+}
+
 
 .kartLabel #gaOpen{display:inline-flex;align-items:center;gap:.46em;letter-spacing:.03em;padding:0;white-space:nowrap}
 #gaOpen em{font:650 max(.77em,12px)/1 "Microsoft YaHei UI",sans-serif;letter-spacing:0;display:flex;gap:.4em;align-items:center;background:#0a1315aa;padding:.53em .63em;border-radius:5px;border:1px solid #d0ff4070;color:var(--green);margin-left:.32em}
@@ -1471,6 +1646,37 @@ body:has(#garage[open]) #menu{visibility:hidden}
  .gaLegend{gap:.6em}
 }
 @media(max-height:480px) and (min-aspect-ratio:1/1){#garage[open]{flex-direction:row}.gaPanel{width:min(345px,56vw);height:100%;font-size:12px;padding:8px 15px;gap:8px}.gaCars button{padding:.5em}.gaNote{line-height:1.4}.gaLegend{gap:.45em}.gaEngine{font-size:1.42em}#gaOrbit{align-items:end;justify-content:center}#gaUse{min-height:35px}}
+
+.gaView{flex:1;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;container-type:inline-size}
+.gaView #gaOrbit{flex:1;min-height:0;align-items:flex-start;justify-content:center;padding:0;overscroll-behavior:contain}
+.gaView #gaOrbit span{margin:clamp(7px,2.4vh,24px) 0 0;background:#0a1314bd;color:#f5f9f9;letter-spacing:.035em;font-size:clamp(11px,1vw,15px)}
+#gaViews{align-self:center;display:flex;align-items:center;gap:4px;background:#0d181bec;border:1px solid #ffffff33;padding:5px;border-radius:10px;margin:0 0 max(2.7vh,env(safe-area-inset-bottom));box-shadow:0 4px 20px #08161836;touch-action:manipulation;user-select:none}
+#gaViews button{display:flex;justify-content:center;align-items:center;gap:5px;white-space:nowrap;font:600 clamp(13px,1.1vw,18px)/1 "Microsoft YaHei UI",sans-serif;border-radius:6px;min-height:43px;padding:0 1em;transform:none}
+#gaViews button[aria-pressed=true]{background:#d0ff4021;color:var(--green)}
+#gaViews button[data-zoom]{font:500 24px/1 Arial;background:#ffffff0e;min-width:43px;padding:0}
+#gaViews svg{width:1.26em;height:1.26em;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#gaViews button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+@media(hover:hover){#gaViews button:hover{background:#ffffff21}}
+@container (max-width:540px){
+ #gaViews{padding:3px;gap:2px;margin-bottom:7px}
+ #gaViews button{padding:0 2.1cqw;font-size:13px;min-height:38px}
+ #gaViews button[data-zoom]{min-width:38px}
+}
+@container (max-width:335px){
+ #gaViews button{font-size:12px;padding:0 1.65cqw}
+ #gaViews button[data-zoom]{min-width:32px}
+ #gaViews svg{display:none}
+ #gaViews{gap:1px;padding:2px}
+ #gaViews button{padding:0 1.2cqw}
+}
+@media(max-height:500px),(max-aspect-ratio:1/1){
+ .gaView #gaOrbit span{margin-top:5px;padding:4px 10px;font-size:11px}
+ #gaViews{margin-bottom:5px}
+}
+@media(max-height:345px){.gaView #gaOrbit span{display:none}}
+@media(max-width:700px) and (min-height:481px),(max-aspect-ratio:1/1) and (min-height:481px){
+ #garage .gaPanel{height:56%}
+}
 
 #phonePanel{width:min(654px,94vw);max-width:none;max-height:94vh;margin:auto;padding:24px 28px 20px;background:linear-gradient(130deg,#17252d,#0a1117 74%);border:1px solid #4b585e;border-radius:12px;color:#f2f4f8;box-shadow:0 20px 90px #000b;font:500 14px/1.6 'Microsoft Yahei UI',sans-serif;text-align:left;overscroll-behavior:contain}
 #phonePanel::backdrop{background:#030914be;backdrop-filter:blur(7px)}
@@ -1588,7 +1794,7 @@ body:has(#garage[open]) #menu{visibility:hidden}
  <button id="tracksBtn" type="button" aria-haspopup="dialog" aria-controls="tracks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 7 6q1-2 3-2h8c3 0 4 3 2 5l-4 4c-.9 1-1.8 1-2.6.4l-2.2-1.6c-.9-.6-1.6-.2-2 .8L8 18c-1.2 3.8-6.5 2-5-2Z"/><path d="m13 2 .1 4"/></svg><span>赛道库</span></button>
  <button id="driverBtn" type="button" aria-haspopup="dialog" aria-controls="driverEditor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C.4 11 4 3.5 12.4 3.5c5 0 8 3.8 8.3 8.1l.2 6.6-9.2 2.3L4 19Z"/><path d="M20 10h-8l1 4 7.5.7M6.7 11h.5"/></svg><span>车手工坊</span></button>
  <button id="roomsBtn" type="button" aria-haspopup="dialog" aria-controls="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-1a6 6 0 0 1 12 0v1M17 13c3.4.4 5 2.6 5 6v1M15 4.3a3.5 3.5 0 0 1 0 6.6"/><circle cx="8" cy="7.5" r="3.5"/></svg><span>联机房间</span></button>
- <button id="driveSetup" type="button" aria-haspopup="dialog" aria-controls="driving"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>驾驶辅助</span></button>
+ <button id="driveSetup" type="button" aria-haspopup="dialog" aria-controls="driving"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>驾驶体验</span></button>
 </nav>
 
  <section class="intro" data-enter>
@@ -1665,19 +1871,38 @@ body:has(#garage[open]) #menu{visibility:hidden}
   </div>
   <button id="gaUse">使用这台车</button>
  </section>
- <div id="gaOrbit" aria-hidden="true"><span>↔ &nbsp; 拖动查看车身</span></div>
+ <section class="gaView" aria-label="环视赛车">
+  <div id="gaOrbit" aria-label="拖动环视，滚轮或双指缩放，右键或双指平移">
+   <span>拖动环视 · 滚轮或双指缩放</span>
+  </div>
+  <div id="gaViews" role="group" aria-label="查看部位">
+   <button data-look="all" title="恢复整车视角" aria-label="恢复整车视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 6"/></svg>整车</button>
+   <button data-look="brake">左刹车</button><button data-look="gas">右油门</button><button data-look="rod">拉杆</button>
+   <button data-zoom="1.24" aria-label="拉远">−</button><button data-zoom=".8" aria-label="拉近">+</button>
+  </div>
+ </section>
+
 </dialog>
 
 <dialog id="driving" aria-labelledby="driveTitle">
- <form method="dialog">
-  <header><h2 id="driveTitle"><i class="stripes"></i>驾驶辅助</h2><span class="drivePhysics">高拟真</span>
-   <button id="driveClose" aria-label="取消" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+ <form id="driveForm" class="driveLayout" method="dialog">
+  <header class="experienceBar">
+   <h2 id="driveTitle">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 10q8.5-4 17 0M4 12l5 2 2 7m9-9-5 2-2 7"/><circle cx="12" cy="11.5" r="1.4"/></svg>驾驶体验
+   </h2>
+   <button id="driveClose" aria-label="关闭，不保存" title="关闭，不保存" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
   </header>
+   <div role="tablist" aria-orientation="vertical" aria-label="驾驶体验栏目" class="experienceTabs">
+    <button id="aidTab" type="button" role="tab" aria-controls="aidPage" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>辅助驾驶</button>
+    <button id="vibrationTab" type="button" role="tab" aria-controls="vibrationPage" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="4" width="7" height="16" rx="2.5"/><path d="M5.5 7q-2 5 0 10M2.5 4q-3 8 0 16M18.5 7q2 5 0 10M21.5 4q3 8 0 16"/></svg>震动设置</button>
+   </div>
+  <section id="aidPage" role="tabpanel" tabindex="0" aria-labelledby="aidTab">
   <div class="options" role="group" aria-label="操作方式">
    <button id="driveManual" type="button">手动</button>
    <button id="driveAssist" type="button">油刹辅助</button>
    <button id="driveGuide" type="button">跟线辅助</button>
   </div>
+  <p id="assistInfo"></p>
   <div id="guideControls">
    <div class="assistAxis">
     <label for="turnLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.3 10Q12 8 20.7 10M3.5 12Q11 12 11 21M20.5 12Q13 12 13 21"/></svg>转向辅助</label>
@@ -1692,7 +1917,6 @@ body:has(#garage[open]) #menu{visibility:hidden}
     <small>自己控速</small><small>自动油刹</small>
    </div>
   </div>
-  <p id="assistInfo"></p>
   <div id="stabilityControls" role="group" aria-label="独立驾驶辅助">
    <div class="assistAxis">
     <label for="absLevel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M3.4 5a11 11 0 0 0 0 14M20.6 5a11 11 0 0 1 0 14"/></svg>ABS 防抱死</label>
@@ -1712,9 +1936,45 @@ body:has(#garage[open]) #menu{visibility:hidden}
    <input type="checkbox" id="groundLine" role="switch" aria-label="地面行车线" aria-describedby="lineLegend">
    <small id="lineLegend"><span>加速</span><span>收油</span><span>刹车</span></small>
   </label>
-  <div class="driveResult"><span id="driveResultName"></span><b id="driveBest"></b></div>
+  </section>
+  <section id="vibrationPage" role="tabpanel" tabindex="0" aria-labelledby="vibrationTab" hidden>
+   <div class="vibrationGrid">
+    <div class="vibrationChannel">
+     <label for="roadFeedback">路面震动</label>
+     <div class="vibrationReading"><span>当前强度</span><output id="roadFeedbackValue" for="roadFeedback">10%</output></div>
+     <input id="roadFeedback" type="range" min="0" max="100" step="1" value="10" aria-describedby="roadDescription">
+     <div class="vibrationTicks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+     <small id="roadDescription">感受路面起伏和路肩冲击</small>
+    </div>
+    <div class="vibrationChannel">
+     <label for="rpmFeedback">转速震动</label>
+     <div class="vibrationReading"><span>当前强度</span><output id="rpmFeedbackValue" for="rpmFeedback">10%</output></div>
+     <input id="rpmFeedback" type="range" min="0" max="100" step="1" value="10" aria-describedby="rpmDescription">
+     <div class="vibrationTicks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+     <small id="rpmDescription">转速越高，震感越强</small>
+    </div>
+    <div class="vibrationChannel">
+     <label for="brakeFeedback">刹车 100% 持续震动</label>
+     <div class="vibrationReading"><span>当前强度</span><output id="brakeFeedbackValue" for="brakeFeedback">15%</output></div>
+     <input id="brakeFeedback" type="range" min="0" max="100" step="1" value="15" aria-describedby="brakeDescription">
+     <div class="vibrationTicks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+     <small id="brakeDescription">踩得越深，震感越强</small>
+    </div>
+   </div>
+  </section>
+  <div id="driveScroll" aria-hidden="true" hidden><i></i></div>
+  <div class="driveFooter">
   <p id="driveLapNote" hidden>更改辅助后，本圈不计成绩。下次过线重新计时。</p>
-  <button id="driveApply" type="submit">应用设置<svg class="icon"><use href="#go"/></svg></button>
+   <div class="aidActions" data-actions="aidPage">
+    <div class="driveResult"><span id="driveResultName"></span><b id="driveBest"></b></div>
+    <button id="driveApply" type="submit">应用设置<svg class="icon"><use href="#go"/></svg></button>
+   </div>
+   <div class="vibrationActions" data-actions="vibrationPage" hidden>
+    <div class="vibrationInfo"><span>0 关闭 · 100 最强</span><small id="vibrationDevice" role="status"></small></div>
+    <button type="button" id="vibrationReset">恢复默认</button>
+    <button type="submit" id="vibrationDone">完成</button>
+   </div>
+  </div>
  </form>
 </dialog>
 
@@ -1941,12 +2201,12 @@ body:has(#garage[open]) #menu{visibility:hidden}
 
 <script>
 (() => {
-  const file = 'assets/236d54087b828cc8b7f8.js';
+  const file = 'assets/7d3cf5e8d71014ec22ca.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-I21UCHuCjMi3+B5bpOiA+iLBIPDb1jTdvfeZuiXt9Ww=';
+    script.integrity = 'sha256-fTz16NcQFOwiyjL1hh7/t9Xiv6wVOrluPD6cl/bdj+I=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
