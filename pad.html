@@ -37,7 +37,7 @@ button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px) 
 .preStatus b{font:600 19px Grid;color:var(--green)}
 #baseTrack{margin-top:.8em;border:1px solid #cdd8db;color:white;padding:9px 24px;font-weight:700}
 #retry{margin-top:1.8em;background:var(--green);color:var(--ink);padding:10px 28px;font-weight:800}
-#menu{display:none;background:linear-gradient(90deg,rgba(5,10,13,.9) 0%,rgba(5,10,13,.73) 20%,rgba(5,10,13,.43) 33%,rgba(5,10,13,.04) 57%,transparent 75%),linear-gradient(to top,rgba(4,8,11,.88),rgba(4,8,11,.045) 21%,transparent 38%,transparent 71%,rgba(4,8,12,.47))}
+#menu{display:none;background:linear-gradient(90deg,rgba(5,10,13,.9) 0%,rgba(5,10,13,.73) 20%,rgba(5,10,13,.43) 33%,rgba(5,10,13,.04) 57%,transparent 75%),linear-gradient(to top,rgba(4,8,11,.88),rgba(4,8,11,.045) 21%,transparent 38%,transparent 71%,rgba(4,8,12,.47)),var(--mc-pit-room,none)}
 [data-view=menu] #menu,[data-view=pause] #menu{display:flex;flex-direction:column;justify-content:space-between;padding:var(--d) var(--edge)}
 header,footer,.tag,.right,.right button,.keys,.keys div,.profile,.kartLabel,.choice button,.first,.preStatus{display:flex;align-items:center}
 header,footer{justify-content:space-between}
@@ -111,7 +111,7 @@ kbd+kbd{margin-left:-.37em}
  .profile{gap:.75em}.keys div{min-height:23px}
 }
 @media(max-aspect-ratio:107/100){
- #menu{background:linear-gradient(to top,#060e11ed,#060e113d 34%,transparent 67%,#070e11ba)}
+ #menu{background:linear-gradient(to top,#060e11ed,#060e113d 34%,transparent 67%,#070e11ba),var(--mc-pit-room,none)}
  .intro{margin:auto 0 3vh;font-size:max(10px,min(2.05vw,1.46vh))}
  .intro h1{display:flex;align-items:center;gap:1.3em}
  h1 .brand{width:8.2em}h1 span{margin:0;font-size:2.53em}
@@ -187,6 +187,11 @@ kbd+kbd{margin-left:-.37em}
  #direction b{font-size:.94em}
 }
 @media (max-width:360px) {#padKeys output{font-size:1em}#padKeys .stick{margin-right:.25em}#padKeys{column-gap:3px}}
+
+body[data-view=menu]{--mc-pit-room:var(--mc-pit-image-0) 85% 46%/cover no-repeat}
+@media(max-aspect-ratio:3/2),(max-width:700px){body[data-view=menu]{--mc-pit-room:var(--mc-pit-image-1) 84% 46%/cover no-repeat}}
+
+#garage.pitBusy[open]{background:var(--mc-pit-room,#10171b);background-color:#10171b}
 
 /* Independent wheel controls */
 #wSetup{background:#0b141ac4;gap:9px;color:#fff;font-size:14px;height:44px;border:1px solid #dfe8ee56}
@@ -2201,12 +2206,12 @@ body:has(#garage[open]) #menu{visibility:hidden}
 
 <script>
 (() => {
-  const file = 'assets/c14146e359ebff7ec193.js';
+  const file = 'assets/a5d5d99a9b9fcbcda126.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-wUFG41nr/37Bkyhyg3oV8L3b1tgQfBE7Aga/uwWQcwY=';
+    script.integrity = 'sha256-pdXZmpufy82hJi5bRbWzBATzkYrbHwj+sateSno7c+0=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
