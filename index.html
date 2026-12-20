@@ -2206,12 +2206,12 @@ body:has(#garage[open]) #menu{visibility:hidden}
 
 <script>
 (() => {
-  const file = 'assets/a5d5d99a9b9fcbcda126.js';
+  const file = 'assets/d09cf0fc02fdd42b90b2.js';
   const status = document.getElementById('loadText');
   const retry = document.getElementById('retry');
   function start(attempt) {
     const script = document.createElement('script');
-    script.integrity = 'sha256-pdXZmpufy82hJi5bRbWzBATzkYrbHwj+sateSno7c+0=';
+    script.integrity = 'sha256-0Jzw/AL91CuQsrgADsPn/qxA9eYsfdkGBIJNnRV4Z8w=';
     script.src = attempt ? file + '?retry=' + attempt : file;
     script.onerror = () => {
       script.remove();
